@@ -2777,7 +2777,7 @@ onAuthStateChanged(auth, async user => {
     subscribeOrders();
     subscribeStaff();
     subscribeAssignments();
-    subscribeMyTime();
+    if(STEMPEL_AKTIV) subscribeMyTime();
     subscribeAbsences();
     subscribeZeitmodelle();
     subscribeBetriebsferien();
@@ -2788,8 +2788,8 @@ onAuthStateChanged(auth, async user => {
     subscribeKostenstellen();
     subscribeEinsatzarten();
     subscribeAbteilungen();
-    subscribeArtikelStamm();
-    if(state.isAdmin){ subscribeAllTime(); subscribeProfiles(); }
+    if(ARTIKEL_AKTIV) subscribeArtikelStamm();
+    if(state.isAdmin){ if(STEMPEL_AKTIV || FERIENSALDO_AKTIV) subscribeAllTime(); subscribeProfiles(); }
     else{ if(unsubAllTime){ unsubAllTime(); unsubAllTime=null; } if(unsubProfiles2){ unsubProfiles2(); unsubProfiles2=null; } }
   }else{
     if(unsubOrders) unsubOrders();
@@ -2829,6 +2829,7 @@ var FERIENSALDO_AKTIV = false;
 var NACHKALK_AKTIV = false;
 // Artikel (Lager) vorübergehend ausgeblendet. Zum Wiedereinblenden auf true setzen.
 var ARTIKEL_AKTIV = false;
+window.__ARTIKEL_AKTIV = ARTIKEL_AKTIV; // Lager-Modul lädt nur, wenn Artikel aktiv (spart Lesevorgänge)
 var START_VIEW = STEMPEL_AKTIV ? "zeit" : "staff";
 function applyRoleVisibility(){
   var adminOnlyTabs = ["table","verwaltung","einstellungen","saldo","auftragskosten"];
@@ -2858,7 +2859,7 @@ function applyRoleVisibility(){
   if(!NACHKALK_AKTIV && state.view === "auftragskosten") state.view = START_VIEW;
   if(!ARTIKEL_AKTIV && state.view === "lager") state.view = START_VIEW;
   if(!state.isAdmin && state.view !== "staff") state.view = "staff";
-  if(state.isBuchhaltung) subscribeBuchhaltung();
+  if(BUCHHALTUNG_AKTIV && state.isBuchhaltung) subscribeBuchhaltung();
   render();
 }
 
@@ -4303,6 +4304,7 @@ async function autoBookUeberstunden(){
 }
 var ueberstundenAutoBookTimer = null;
 function scheduleAutoBookUeberstunden(){
+  if(!STEMPEL_AKTIV && !FERIENSALDO_AKTIV) return; // ohne Zeitdaten nicht automatisch buchen
   if(!state.isAdmin) return;
   clearTimeout(ueberstundenAutoBookTimer);
   ueberstundenAutoBookTimer = setTimeout(autoBookUeberstunden, 800);
@@ -8290,7 +8292,7 @@ onAuthStateChanged(auth, async user => {
     try{
       await setDoc(doc(db, 'profiles', user.uid), { username: displayName, lastLogin: Date.now() }, { merge: true });
     }catch(e){ console.error('Profil konnte nicht aktualisiert werden', e); }
-    startListeners();
+    if(window.__ARTIKEL_AKTIV) startListeners();
   } else {
     isAdmin = false;
     currentUid = '';
