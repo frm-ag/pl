@@ -15,7 +15,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.4/dist/tesseract.min.js"></script>
 <style>
   :root{
     --bg:#f3f5f7;
@@ -120,83 +119,6 @@
   .seg{display:inline-flex;background:var(--panel-alt);border:1px solid var(--border);border-radius:7px;padding:2px;gap:2px;}
   .seg button{border:none;background:transparent;color:var(--text-muted);font:inherit;font-size:13.5px;font-weight:600;padding:6px 13px;border-radius:5px;cursor:pointer;}
   .seg button.active{background:var(--panel);color:var(--text);}
-
-  .buchhaltung-placeholder{
-    background:var(--panel);border:1px dashed var(--border);border-radius:10px;
-    padding:50px 20px;text-align:center;color:var(--text-muted);font-size:14px;max-width:560px;margin:40px auto;
-  }
-  .buchhaltung-placeholder strong{display:block;color:var(--text);font-size:17px;margin-bottom:8px;font-family:var(--disp);}
-
-  .bh-tabbar{display:flex;gap:6px;margin-bottom:14px;border-bottom:1px solid var(--border);}
-  .bh-tab{border:none;background:transparent;color:var(--text-muted);font:inherit;font-size:13.5px;font-weight:600;padding:9px 14px;cursor:pointer;border-bottom:2px solid transparent;}
-  .bh-tab.active{color:var(--text);border-bottom-color:var(--accent);}
-  .bh-stamm-block{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px;max-width:680px;}
-  .bh-stamm-head{display:flex;align-items:center;justify-content:space-between;gap:10px;}
-  .bh-status{display:inline-block;padding:2px 8px;border-radius:5px;font-size:11px;font-weight:700;}
-  .bh-status.offen{background:#fdf1d3;color:#8a5a00;}
-  .bh-status.freigegeben{background:#dce8fd;color:#1b4fa0;}
-  .bh-status.bezahlt{background:#dcf5e0;color:#1c7a34;}
-
-  #qr-bill-overlay{position:fixed;inset:0;background:#fff;z-index:400;overflow:auto;}
-  #qr-bill-toolbar{position:sticky;top:0;background:var(--panel);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;gap:10px;z-index:1;}
-  #qr-bill-sheet{width:210mm;min-height:106mm;margin:20px auto;border:1px solid #ccc;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;display:flex;}
-  .qrb-receipt{width:62mm;padding:5mm;box-sizing:border-box;border-right:1px dashed #000;font-size:9px;}
-  .qrb-payment{width:148mm;padding:5mm;box-sizing:border-box;font-size:10px;display:flex;}
-  .qrb-payment-left{width:51mm;}
-  .qrb-payment-right{flex:1;padding-left:5mm;}
-  .qrb-title{font-weight:700;font-size:11px;margin-bottom:3mm;}
-  .qrb-label{font-weight:700;font-size:8px;margin-top:2.5mm;}
-  .qrb-value{font-size:9px;white-space:pre-line;}
-  .qrb-amount-row{display:flex;gap:4mm;margin-top:3mm;}
-  .qrb-qr-wrap{position:relative;width:46mm;height:46mm;margin-top:3mm;}
-  .qrb-cross{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:7mm;height:7mm;background:#000;display:flex;align-items:center;justify-content:center;}
-  .qrb-cross::before,.qrb-cross::after{content:"";position:absolute;background:#fff;}
-  .qrb-cross::before{width:3.4mm;height:1mm;}
-  .qrb-cross::after{width:1mm;height:3.4mm;}
-  @media print{
-    #qr-bill-toolbar{display:none;}
-    #qr-bill-sheet{margin:0;border:none;}
-    body *{visibility:hidden;}
-    #qr-bill-overlay, #qr-bill-overlay *{visibility:visible;}
-    #qr-bill-overlay{position:absolute;inset:0;}
-  }
-
-  /* ---------- Nachkalkulation / Auftragskosten ---------- */
-  .ak-back{border:none;background:transparent;color:var(--accent);font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:4px 0;margin-bottom:6px;}
-  .ak-head{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;margin-bottom:14px;}
-  .ak-head h2{font-family:var(--disp);font-size:19px;margin:0;}
-  .ak-head .ak-sub{font-size:12.5px;color:var(--text-muted);margin-top:2px;}
-  .ak-head-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;}
-  .ak-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px;}
-  .ak-kpi{background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:11px 13px;}
-  .ak-kpi .k-label{font-size:11px;color:var(--text-muted);font-weight:600;}
-  .ak-kpi .k-val{font-size:18px;font-weight:700;font-family:var(--disp);margin-top:3px;}
-  .ak-kpi .k-sub{font-size:11px;color:var(--text-muted);margin-top:2px;}
-  .ak-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:14px;}
-  .ak-card h3{font-family:var(--disp);font-size:14px;margin:0 0 4px;}
-  .ak-hint{font-size:11.5px;color:var(--text-muted);margin-bottom:10px;}
-  .ak-scroll{overflow-x:auto;}
-  .ak-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:540px;}
-  .ak-table th{text-align:right;font-size:11px;color:var(--text-muted);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--border);white-space:nowrap;}
-  .ak-table td{padding:7px 8px;border-bottom:1px solid var(--panel-alt);text-align:right;white-space:nowrap;}
-  .ak-table th:first-child,.ak-table td:first-child{text-align:left;}
-  .ak-table td:first-child{white-space:normal;font-weight:600;}
-  .ak-table tr.ak-total td{font-weight:700;border-top:2px solid var(--border);border-bottom:none;}
-  .ak-over{color:var(--danger);font-weight:700;}
-  .ak-under{color:var(--success);font-weight:700;}
-  .ak-bar{height:6px;border-radius:3px;background:var(--panel-alt);overflow:hidden;min-width:70px;}
-  .ak-bar>i{display:block;height:100%;background:var(--accent);}
-  .ak-bar.over>i{background:var(--danger);}
-  .ak-nk-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px;}
-  .ak-nk-inputs .field{margin-bottom:0;}
-  .ak-note{font-size:11.5px;color:var(--text-muted);margin-top:8px;}
-  @media (max-width:720px){
-    .ak-card{padding:12px;} .ak-head h2{font-size:17px;}
-    .ak-table{min-width:0 !important;font-size:12px;}
-    .ak-table.ak-wide{min-width:560px !important;}
-    .ak-table th,.ak-table td{padding:6px 4px;}
-    .ak-table td{white-space:normal;}
-  }
 
   /* ---------- Handy-Ansicht ---------- */
   .nav-toggle{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);background:var(--panel);color:var(--text);width:38px;height:36px;border-radius:7px;font-size:19px;line-height:1;cursor:pointer;flex:none;}
@@ -1354,21 +1276,13 @@
         <button type="button" class="side-section-head" data-toggle="projekt"><span class="side-arrow">▸</span>Projektmanagement</button>
         <div class="side-section-body">
           <button class="side-item sub" data-view="table">Übersicht</button>
-          <button class="side-item sub" data-view="auftragskosten">Nachkalkulation</button>
           <button class="side-item sub" data-view="kunden">Kunden</button>
           <button class="side-item sub" data-view="staff">Personalplanung</button>
           <button class="side-item sub" data-view="lager">Artikel</button>
         </div>
       </div>
 
-      <div class="side-section" data-section="buchhaltung">
-        <button type="button" class="side-section-head" data-toggle="buchhaltung"><span class="side-arrow">▸</span>Buchhaltung</button>
-        <div class="side-section-body">
-          <button class="side-item sub" data-view="buchhaltung" data-buchhaltung-tab="debitoren">Debitoren</button>
-          <button class="side-item sub" data-view="buchhaltung" data-buchhaltung-tab="kreditoren">Kreditoren</button>
-          <button class="side-item sub" data-view="buchhaltung" data-buchhaltung-tab="stammdaten">Stammdaten</button>
-        </div>
-      </div>
+
 
       <button class="side-item home" data-view="einstellungen" style="margin-top:10px;"><span class="side-icon">⚙</span>Einstellungen</button>
     </nav>
@@ -1393,292 +1307,12 @@
     <button class="logout-btn" id="logout-btn">Abmelden</button>
   </header>
 
-  <div id="buchhaltung-page" style="display:none;">
-    <div class="bh-tabbar" id="bh-tabbar">
-      <button type="button" class="bh-tab" data-bh-tab="debitoren">Debitoren</button>
-      <button type="button" class="bh-tab" data-bh-tab="kreditoren">Kreditoren</button>
-      <button type="button" class="bh-tab" data-bh-tab="stammdaten">Stammdaten</button>
-    </div>
 
-    <div id="bh-debitoren-panel" style="display:none;">
-      <div class="table-toolbar">
-        <input type="text" id="bh-debitoren-search" placeholder="Nummer, Auftrag oder Kunde suchen…" autocomplete="off">
-        <button type="button" class="btn primary" id="bh-rechnung-add-btn">+ Rechnung</button>
-      </div>
-      <div class="table-scroll">
-        <table class="overview-table" id="bh-debitoren-table">
-          <thead><tr>
-            <th>Nummer</th><th>Datum</th><th>Auftrag</th><th>Kunde</th><th>Typ</th><th>Betrag inkl. MWST</th><th>Status</th><th></th>
-          </tr></thead>
-          <tbody id="bh-debitoren-tbody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div id="bh-kreditoren-panel" style="display:none;">
-      <div class="table-toolbar">
-        <input type="text" id="bh-kreditoren-search" placeholder="Lieferant oder Rechnungsnr. suchen…" autocomplete="off">
-        <button type="button" class="btn btn-secondary" id="bh-zahlungslauf-btn">Zahlungslauf erstellen</button>
-        <button type="button" class="btn primary" id="bh-kreditor-add-btn">+ Kreditorenrechnung</button>
-      </div>
-      <div class="table-scroll">
-        <table class="overview-table" id="bh-kreditoren-table">
-          <thead><tr>
-            <th>Lieferant</th><th>Rechnungsnr.</th><th>Auftrag</th><th>Konto</th><th>Betrag</th><th>Fällig</th><th>Status</th><th></th>
-          </tr></thead>
-          <tbody id="bh-kreditoren-tbody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div id="bh-stammdaten-panel" style="display:none;">
-      <div class="bh-stamm-block">
-        <div class="bh-stamm-head">
-          <h2 class="zeit-h2" style="margin:0;">Kontenplan</h2>
-          <button type="button" class="btn btn-secondary" id="bh-konto-add-btn">+ Konto</button>
-        </div>
-        <input type="text" id="bh-konten-search" placeholder="Kontonummer oder Bezeichnung suchen…" autocomplete="off" style="margin:8px 0;">
-        <div class="table-scroll" style="max-height:360px;">
-          <table class="overview-table" id="bh-konten-table">
-            <thead><tr><th>Nr.</th><th>Bezeichnung</th><th>Klasse</th><th></th></tr></thead>
-            <tbody id="bh-konten-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-      <div class="bh-stamm-block">
-        <h2 class="zeit-h2" style="margin:0 0 8px;">MWST-Sätze</h2>
-        <div class="table-scroll" style="max-height:220px;">
-          <table class="overview-table">
-            <thead><tr><th>Code</th><th>Satz</th><th>Verwendung</th></tr></thead>
-            <tbody id="bh-mwst-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-      <div class="bh-stamm-block">
-        <h2 class="zeit-h2" style="margin:0 0 8px;">Freigabe Kreditorenrechnungen</h2>
-        <div class="field" style="max-width:320px;">
-          <label for="bh-freigabe-schwelle">Freigabe durch Geschäftsleitung ab (CHF)</label>
-          <input type="number" id="bh-freigabe-schwelle" min="0" step="100">
-        </div>
-        <button type="button" class="btn btn-secondary" id="bh-freigabe-save-btn">Speichern</button>
-        <div style="font-size:11.5px;color:var(--text-muted);margin-top:8px;">Kreditorenrechnungen unter diesem Betrag kann die Buchhaltung selbst freigeben. Ab diesem Betrag ist eine Freigabe durch ein Admin-Konto nötig.</div>
-      </div>
-      <div class="bh-stamm-block">
-        <h2 class="zeit-h2" style="margin:0 0 8px;">Firmendaten &amp; Bankverbindung (für QR-Rechnung)</h2>
-        <div class="field"><label for="bh-firma-name">Firma</label><input type="text" id="bh-firma-name" placeholder="FR Metallbau AG"></div>
-        <div class="field"><label for="bh-firma-strasse">Strasse + Nr.</label><input type="text" id="bh-firma-strasse"></div>
-        <div style="display:flex;gap:10px;">
-          <div class="field" style="max-width:120px;"><label for="bh-firma-plz">PLZ</label><input type="text" id="bh-firma-plz"></div>
-          <div class="field" style="flex:1;"><label for="bh-firma-ort">Ort</label><input type="text" id="bh-firma-ort"></div>
-        </div>
-        <div class="field"><label for="bh-firma-iban">IBAN / QR-IBAN</label><input type="text" id="bh-firma-iban" placeholder="CH00 0000 0000 0000 0000 0" autocomplete="off"></div>
-        <button type="button" class="btn btn-secondary" id="bh-firma-save-btn">Speichern</button>
-        <div style="font-size:11.5px;color:var(--text-muted);margin-top:8px;">Wird für die QR-Rechnung auf den Debitorenrechnungen verwendet. Die IBAN muss von der Bank als QR-IBAN bestätigt sein, sonst wird die Referenznummer beim Scannen nicht erkannt.</div>
-      </div>
-      <div class="bh-stamm-block">
-        <div class="bh-stamm-head"><h2 class="zeit-h2" style="margin:0;">Zahlungsläufe</h2></div>
-        <div class="table-scroll" style="max-height:260px;margin-top:8px;">
-          <table class="overview-table">
-            <thead><tr><th>Datum</th><th>Anzahl Rechnungen</th><th>Total</th><th></th></tr></thead>
-            <tbody id="bh-zahlungslauf-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-      <div class="bh-stamm-block">
-        <div class="bh-stamm-head"><h2 class="zeit-h2" style="margin:0;">Bankabgleich (camt.053)</h2></div>
-        <div style="font-size:11.5px;color:var(--text-muted);margin:6px 0 10px;">Kontoauszug (camt.053-XML) von der Bank hochladen — Zahlungseingänge werden anhand der QR-Referenznummer automatisch den offenen Rechnungen zugeordnet.</div>
-        <input type="file" id="bh-camt-upload" accept=".xml">
-        <div id="bh-camt-result" style="margin-top:10px;"></div>
-      </div>
-      <div class="bh-stamm-block">
-        <div class="bh-stamm-head"><h2 class="zeit-h2" style="margin:0;">Lohnimport (ABACUS)</h2></div>
-        <div style="font-size:11.5px;color:var(--text-muted);margin:6px 0 10px;">
-          Lohn-Sammelbuchung aus ABACUS als CSV-Datei hochladen (z. B. per Excel-Export aus dem ABACUS-Lohnjournal erstellt). Erwartete Spalten in der ersten Zeile (Reihenfolge egal, Trennzeichen "," oder ";"):
-          <strong>Text</strong> (Buchungstext), <strong>Soll</strong> (Sollkonto-Nr.), <strong>Haben</strong> (Habenkonto-Nr.), <strong>Betrag</strong>. Optional: <strong>Datum</strong>.
-          Jede Zeile wird 1:1 als Buchungssatz ins Hauptbuch übernommen — die Datei muss daher bereits eine ausgeglichene Sammelbuchung sein (Summe Soll = Summe Haben).
-        </div>
-        <input type="file" id="bh-lohn-upload" accept=".csv,text/csv">
-        <div id="bh-lohn-preview" style="margin-top:10px;"></div>
-        <h3 style="font-size:13px;margin:16px 0 6px;">Bisherige Importe</h3>
-        <div class="table-scroll" style="max-height:220px;">
-          <table class="overview-table">
-            <thead><tr><th>Datum</th><th>Datei</th><th>Anzahl Buchungen</th><th>Total</th><th>Erfasst von</th></tr></thead>
-            <tbody id="bh-lohnimporte-tbody"></tbody>
-          </table>
-        </div>
-      </div>
-      <div class="bh-stamm-block">
-        <div class="bh-stamm-head"><h2 class="zeit-h2" style="margin:0;">MWST-Übersicht</h2></div>
-        <div class="field" style="max-width:220px;margin-top:8px;"><label for="bh-mwst-quartal">Quartal</label><input type="text" id="bh-mwst-quartal" placeholder="2027-Q1"></div>
-        <div id="bh-mwst-uebersicht"></div>
-      </div>
-      <div class="bh-stamm-block">
-        <div class="bh-stamm-head"><h2 class="zeit-h2" style="margin:0;">Bilanz &amp; Erfolgsrechnung (einfach)</h2></div>
-        <div style="font-size:11.5px;color:var(--text-muted);margin:6px 0 10px;">Auf Basis der automatisch erzeugten Buchungen aus Debitoren-/Kreditorenrechnungen. Noch ohne manuelle Journalbuchungen, Abschreibungen oder Abgrenzungen.</div>
-        <div id="bh-fibu-uebersicht"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Rechnung-Modal (Debitoren) -->
-  <div class="modal-backdrop" id="rechnung-modal-backdrop">
-    <div class="modal">
-      <h3 id="rechnung-modal-title">Neue Rechnung</h3>
-      <form id="rechnung-form">
-        <div class="field" id="rechnung-order-field">
-          <label for="rechnung-order-search">Auftrag (Nummer)</label>
-          <input type="text" id="rechnung-order-search" list="rechnung-order-list" placeholder="Auftragsnummer eingeben…" autocomplete="off">
-          <datalist id="rechnung-order-list"></datalist>
-          <div id="rechnung-order-info" style="font-size:11.5px;color:var(--text-muted);margin-top:4px;"></div>
-        </div>
-        <div class="field">
-          <label for="rechnung-typ">Typ</label>
-          <select id="rechnung-typ">
-            <option value="schlussrechnung">Schlussrechnung</option>
-            <option value="akonto">Akontorechnung</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="rechnung-betrag">Betrag (netto, ohne MWST)</label>
-          <input type="number" id="rechnung-betrag" min="0" step="0.05" required>
-        </div>
-        <div class="field">
-          <label for="rechnung-mwst">MWST-Satz</label>
-          <select id="rechnung-mwst"></select>
-        </div>
-        <div class="field">
-          <label for="rechnung-faellig">Fälligkeit</label>
-          <select id="rechnung-faellig">
-            <option value="30">Netto 30 Tage</option>
-            <option value="10-3">Innert 10 Tagen 3% Skonto, sonst 30 Tage</option>
-            <option value="30-2">Innert 30 Tagen 2% Skonto, sonst 30 Tage</option>
-            <option value="60">Netto 60 Tage</option>
-          </select>
-        </div>
-        <div id="rechnung-total-preview" style="font-size:13px;margin:4px 0 10px;color:var(--text-muted);"></div>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" id="rechnung-cancel-btn">Abbrechen</button>
-          <button type="button" class="btn btn-secondary" id="rechnung-qr-btn" style="display:none;">QR-Rechnung</button>
-          <button type="button" class="btn btn-secondary" id="rechnung-bezahlt-btn" style="display:none;">Als bezahlt markieren</button>
-          <button type="submit" class="btn primary">Speichern</button>
-        </div>
-      </form>
-    </div>
-  </div>
 
   <!-- QR-Rechnung Druckansicht -->
-  <div id="qr-bill-overlay" style="display:none;">
-    <div id="qr-bill-toolbar">
-      <button type="button" class="btn primary" id="qr-bill-print-btn">Drucken</button>
-      <button type="button" class="btn btn-secondary" id="qr-bill-close-btn">Schliessen</button>
-    </div>
-    <div id="qr-bill-sheet"></div>
-  </div>
 
-  <!-- Kreditorenrechnung-Modal -->
-  <div class="modal-backdrop" id="kreditor-modal-backdrop">
-    <div class="modal">
-      <h3 id="kreditor-modal-title">Neue Kreditorenrechnung</h3>
-      <form id="kreditor-form">
-        <div class="field">
-          <label for="kreditor-lieferant">Lieferant</label>
-          <input type="text" id="kreditor-lieferant" required>
-        </div>
-        <div class="field">
-          <label for="kreditor-nummer">Rechnungsnummer (Lieferant)</label>
-          <input type="text" id="kreditor-nummer">
-        </div>
-        <div class="field" id="kreditor-order-field">
-          <label for="kreditor-order-search">Auftrag (optional)</label>
-          <input type="text" id="kreditor-order-search" list="kreditor-order-list" placeholder="Auftragsnummer eingeben…" autocomplete="off">
-          <datalist id="kreditor-order-list"></datalist>
-          <div id="kreditor-order-info" style="font-size:11.5px;color:var(--text-muted);margin-top:4px;"></div>
-        </div>
-        <div class="field">
-          <label for="kreditor-kategorie">Artikel-Kategorie (für Konto-Vorschlag)</label>
-          <select id="kreditor-kategorie">
-            <option value="">— keine Vorkontierung —</option>
-            <option value="Profile">Profile</option>
-            <option value="Beschläge">Beschläge</option>
-            <option value="Peterhans">Peterhans</option>
-            <option value="Sonstiges">Sonstiges / Div. Material</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="kreditor-konto">Konto</label>
-          <select id="kreditor-konto"></select>
-        </div>
-        <div class="field">
-          <label for="kreditor-betrag">Betrag (netto, ohne MWST)</label>
-          <input type="number" id="kreditor-betrag" min="0" step="0.05" required>
-        </div>
-        <div class="field">
-          <label for="kreditor-mwst">Vorsteuer-Satz</label>
-          <select id="kreditor-mwst">
-            <option value="0">0% (keine Vorsteuer)</option>
-            <option value="8.1" selected>8.1% Material/Dienstleistung</option>
-            <option value="2.6">2.6% reduziert</option>
-            <option value="3.8">3.8% Sondersatz</option>
-          </select>
-        </div>
-        <div id="kreditor-total-preview" style="font-size:13px;margin:4px 0 2px;color:var(--text-muted);"></div>
-        <div class="field">
-          <label for="kreditor-faellig">Fälligkeitsdatum</label>
-          <input type="date" id="kreditor-faellig">
-        </div>
-        <div class="field">
-          <label for="kreditor-iban">Lieferanten-IBAN (für Zahlungslauf, optional)</label>
-          <input type="text" id="kreditor-iban" placeholder="CH00 0000 0000 0000 0000 0" autocomplete="off">
-        </div>
-        <div class="field">
-          <label for="kreditor-beleg">Beleg (PDF/Bild, optional, max. ca. 700 KB)</label>
-          <input type="file" id="kreditor-beleg" accept="application/pdf,image/*">
-          <div id="kreditor-beleg-info" style="font-size:11.5px;color:var(--text-muted);margin-top:4px;">Beim Hochladen wird automatisch versucht, Lieferant, Rechnungsnr., Betrag, MWST-Satz und Fälligkeitsdatum per Texterkennung auszulesen (kostenlose Browser-Texterkennung — bitte erkannte Werte immer prüfen).</div>
-        </div>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" id="kreditor-cancel-btn">Abbrechen</button>
-          <button type="button" class="btn btn-secondary" id="kreditor-delete-btn" style="display:none;">Löschen</button>
-          <button type="button" class="btn btn-secondary" id="kreditor-freigeben-btn" style="display:none;">Freigeben</button>
-          <button type="button" class="btn btn-secondary" id="kreditor-bezahlt-btn" style="display:none;">Als bezahlt markieren</button>
-          <button type="submit" class="btn primary">Speichern</button>
-        </div>
-      </form>
-    </div>
-  </div>
 
   <!-- Konto-Modal (Stammdaten) -->
-  <div class="modal-backdrop" id="konto-modal-backdrop">
-    <div class="modal">
-      <h3>Neues Konto</h3>
-      <form id="konto-form">
-        <div class="field">
-          <label for="konto-nummer">Kontonummer</label>
-          <input type="text" id="konto-nummer" required>
-        </div>
-        <div class="field">
-          <label for="konto-bezeichnung">Bezeichnung</label>
-          <input type="text" id="konto-bezeichnung" required>
-        </div>
-        <div class="field">
-          <label for="konto-klasse">Klasse</label>
-          <select id="konto-klasse">
-            <option value="1">1 — Aktiven</option>
-            <option value="2">2 — Passiven</option>
-            <option value="3">3 — Betriebsertrag</option>
-            <option value="4">4 — Material-/Fremdleistungsaufwand</option>
-            <option value="5">5 — Personalaufwand</option>
-            <option value="6">6 — Übriger Betriebsaufwand</option>
-            <option value="7">7 — Betriebliche Nebenerfolge</option>
-            <option value="8">8 — Betriebsfremd/ausserordentlich</option>
-          </select>
-        </div>
-        <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" id="konto-cancel-btn">Abbrechen</button>
-          <button type="submit" class="btn primary">Speichern</button>
-        </div>
-      </form>
-    </div>
-  </div>
 
   <div id="table-page" style="display:none;">
     <div class="table-toolbar">
@@ -1713,26 +1347,6 @@
     </div>
   </div>
 
-  <div id="auftragskosten-page" style="display:none;">
-    <div id="ak-list-view">
-      <div class="table-toolbar">
-        <input type="text" id="ak-search" placeholder="Auftragsnummer oder Kunde suchen…" autocomplete="off">
-        <button type="button" class="ready-filter-btn" data-ak-filter="offen">Offen</button>
-        <button type="button" class="ready-filter-btn" data-ak-filter="abgeschlossen">Abgeschlossen</button>
-        <button type="button" class="ready-filter-btn" data-ak-filter="alle">Alle</button>
-      </div>
-      <div class="table-scroll">
-        <table class="overview-table" id="ak-table">
-          <thead><tr>
-            <th>Auftrag</th><th>Kunde</th><th>Auftragswert</th><th>Std. Plan</th><th>Std. Ist</th><th>Kosten Ist</th><th>Ergebnis</th>
-          </tr></thead>
-          <tbody id="ak-tbody"></tbody>
-        </table>
-      </div>
-      <div style="font-size:11.5px;color:var(--text-muted);margin-top:8px;">Auftrag anklicken: Zeiten pro Kostenart, Material/Fremdleistungen, Fakturierung und Nachkalkulation. Kosten Ist = gestempelte Stunden × Ansatz der Kostenart + Material (Lager zu Einkaufspreis) + Kreditorenrechnungen auf den Auftrag.</div>
-    </div>
-    <div id="ak-detail-view" style="display:none;"></div>
-  </div>
 
   <div id="kunden-page" style="display:none;">
     <div class="table-toolbar">
@@ -2568,117 +2182,6 @@ const DEFAULT_ARTEN = [
 // Artikel-Katalog: dieselbe Collection wie im Artikel-Reiter (Modul "mat-lager"), hier nur
 // lesend abonniert, um sie auf einen Auftrag buchen zu können.
 const ARTICLES_COLLECTION = "articles";
-// ---- Buchhaltung ----
-const RECHNUNGEN_COLLECTION = "rechnungen";
-const LIEFERANTENRECHNUNGEN_COLLECTION = "lieferantenrechnungen";
-const KONTEN_COLLECTION = "konten";
-const BUCHHALTUNG_SETTINGS_DOC = ["einstellungen", "buchhaltung"];
-const BUCHUNGEN_COLLECTION = "buchungen";
-const ZAHLUNGSLAEUFE_COLLECTION = "zahlungslaeufe";
-const LOHNIMPORTE_COLLECTION = "lohnimporte";
-function mwstAktuellesQuartal(){
-  var d = new Date();
-  var q = Math.floor(d.getMonth()/3)+1;
-  return d.getFullYear() + "-Q" + q;
-}
-// Vorgegebener Kontenplan (aus Contria/ERP übernommen) — wird beim ersten Start einmalig
-// in die Firestore-Collection "konten" importiert, falls diese noch leer ist.
-const KONTENPLAN_SEED = [
-  ["1000","Kasse","1"],["1010","Post","1"],["1015","WIR-Barkonto","1"],["1020","KK Valiant Bank","1"],
-  ["1023","KK Berner Kantonalbank","1"],["1030","KK Bank Oberaargau AG","1"],["1040","Eurokonto, Bank Oberaargau AG","1"],
-  ["1090","Geld-Transferkonto","1"],["1100","Forderungen (Debitoren)","1"],["1109","Delkredere","1"],
-  ["1176","Guthaben Verrechnungssteuer","1"],["1190","WIR-Guthaben","1"],["1200","Vorräte","1"],
-  ["1209","Privil. Warenreserve","1"],["1280","Angefangene Arbeiten","1"],["1300","Aktive Rechnungsabgrenzung","1"],
-  ["1310","Kontrollkonto FIBU","1"],["1320","Kontrollkonto DEBI","1"],["1330","Lohnabrechnungskonto","1"],
-  ["1331","Sozialleistungen Ferien/Ueberzeiten","1"],["1400","Wertschriften","1"],["1420","Beteiligungen","1"],
-  ["1440","Darlehensforderungen","1"],["1500","Maschinen und Apparate","1"],["1501","Fahrzeuge in Leasing","1"],
-  ["1510","Mobiliar und Einrichtungen","1"],["1520","Büromaschinen, EDV-Anlagen","1"],["1526","Software","1"],
-  ["1530","Fahrzeuge","1"],["1540","Werkzeuge und Geräte","1"],["1600","Werkhalle Neubau 2001","1"],
-  ["1601","Erweiterung 2008","1"],["1602","Erweiterung 2015","1"],["1603","Erweiterung Zwillingshalle 2022","1"],
-  ["1800","Gründungskosten","1"],["1960","Betriebsfremde Liegenschaften","1"],
-  ["2000","Kreditoren","2"],["2030","Anzahlungen von Kunden","2"],["2100","Bankschulden","2"],
-  ["2160","Kontokorrent M. Füglistaller","2"],["2161","Kontokorrent St. Ramseier","2"],["2162","Kontokorrent Joel Ramseier","2"],
-  ["2165","FRM Holding AG","2"],["2200","Quartalsabrechnung MWST","2"],["2201","Umsatzsteuer 8.1 %","2"],
-  ["2205","Vorsteuer Material/Dienstleistung","2"],["2207","Vorsteuer Investitionen/Betriebsaufwand","2"],
-  ["2230","Dividendenkonto","2"],["2300","Passive Rechnungsabgrenzung","2"],["2310","Kompensationszeiten Kontrollkonto","2"],
-  ["2440","Hypothekarschulden","2"],["2500","Darlehensschulden Dritte","2"],["2600","Rückstellungen Garantiearbeiten","2"],
-  ["2610","Rückstellungen Steuern","2"],["2800","Aktienkapital","2"],["2900","Gesetzliche Reserve","2"],
-  ["2915","Freie Reserve","2"],["2990","Bilanzgewinn/-verlust","2"],["2999","Abklärungskonto","2"],
-  ["3000","Erlös Stahl","3"],["3020","Erlös Alu","3"],["3070","Barverkäufe inkl. MWST","3"],
-  ["3089","Veränderung angef. Arbeiten ohne MWST","3"],["3090","Skontoabzüge","3"],["3092","Akontorechnungen inkl. MWST","3"],
-  ["3600","Nebenertrag aus Lieferungen/Leistungen","3"],["3800","Bestandesänderungen","3"],["3900","Rabatte und Skonti","3"],
-  ["3905","Verluste und Veränderung WB aus Forderungen","3"],["3907","Frachten, Porti","3"],
-  ["4000","Div. Material","4"],["4011","Div. Material Stahl","4"],["4012","Div. Material Alu","4"],
-  ["4021","Div. Material Profile Stahl","4"],["4022","Div. Material Profile Alu","4"],["4031","Div. Material Bleche Stahl","4"],
-  ["4032","Div. Material Bleche Alu","4"],["4041","Div. Material Beschläge Stahl","4"],["4042","Div. Material Beschläge Alu","4"],
-  ["4051","Div. Material Isolationen Stahl","4"],["4061","Div. Material für Montage Stahl","4"],["4070","Abdichtungsmaterial","4"],
-  ["4211","Fremdarb. Oberflächen Stahl","4"],["4212","Fremdarb. Oberflächen Alu","4"],["4221","Glas nur Lieferung Stahl","4"],
-  ["4222","Glas nur Lieferung Alu","4"],["4231","Glas Montage Stahl","4"],["4232","Glas Montage Alu","4"],
-  ["4240","Beschattungen","4"],["4241","Beschattungen Stahl","4"],["4242","Beschattungen Alu","4"],
-  ["4250","Abdichtungen","4"],["4251","Abdichtungen Stahl","4"],["4400","Fremdarbeiten","4"],
-  ["4401","Fremdarbeiten Stahl","4"],["4402","Fremdarbeiten Alu","4"],["4403","Fremdarbeiten Blech","4"],
-  ["4490","Transporte, Pneukran","4"],["4491","Kreditoren, Skonti","4"],
-  ["5000","Löhne","5"],["5001","Lohnpfändung","5"],["5005","Taggelder, EO-Entschädigungen","5"],
-  ["5700","AHV/IV/EO/ALV/FAK","5"],["5720","Berufliche Vorsorge, BVG Futura","5"],["5730","Unfallversicherung, SUVA","5"],
-  ["5740","Krankentaggeldversicherung, Zürich","5"],["5745","Quellensteuer","5"],["5750","Solidaritätsbeiträge, GAV","5"],
-  ["5760","Betriebssanität- und Sicherheit","5"],["5770","Lehrlingsausbildung","5"],["5800","Personalbeschaffung","5"],
-  ["5810","Aus- und Weiterbildung","5"],["5820","Spesenentschädigungen","5"],["5830","Fixe Spesen","5"],
-  ["5850","Ueberkleider","5"],["5880","Sonstiger Personalaufwand","5"],["5900","Temporäre Arbeitnehmer","5"],
-  ["5999","Lohnrundungsdifferenzkonto","5"],
-  ["6000","Mietwert, Steinackerweg 16","6"],["6030","Nebenkosten","6"],["6040","Reinigung Geschäftslokalitäten","6"],
-  ["6050","Unterhalt Geschäftslokalitäten","6"],["6100","Unterhalt, Ersatz und Reparaturen","6"],["6110","Verbrauchswerkzeuge","6"],
-  ["6160","Leasingaufwand mobile Sachanlagen","6"],["6200","Betriebsaufwand Fahrzeuge","6"],["6260","Leasing/Miete Fahrzeuge","6"],
-  ["6270","Privatanteile Fahrzeuge","6"],["6280","Frachten, Spediteur","6"],["6300","Sach- und Haftpflichtversicherungen","6"],
-  ["6360","Abgaben, Gebühren, Bewilligungen","6"],["6400","Strom, Gas","6"],["6430","Wasser und Abwasser","6"],
-  ["6480","Entsorgungsaufwand","6"],["6500","Büromaterial, Fachliteratur","6"],["6510","Telefon / Kommunikation","6"],
-  ["6513","Portogebühren","6"],["6520","Verbandsbeiträge","6"],["6530","Rechtsberatung / Treuhand","6"],
-  ["6540","Zertifizierungen / Lizenzen","6"],["6560","Leasing Hard- und Software","6"],["6570","Übriger Informatikaufwand","6"],
-  ["6590","Betreibungen / Creditreform","6"],["6600","Werbeaufwand","6"],["6610","Inserate / Publikationen","6"],
-  ["6620","Werbung Internet","6"],["6640","Reise- und Repräsentationsspesen","6"],["6700","Übriger Betriebsaufwand, Allg. Unkosten","6"],
-  ["6820","Abschreibungen mobile Sachanlagen","6"],["6830","Abschreibungen immobile Sachanlagen","6"],
-  ["6850","Übriger Finanzertrag","6"],["6900","Zinsaufwand, Bankspesen","6"],["6940","Bankspesen","6"],["6950","Finanzertrag","6"],
-  ["7500","Eigenmiete Steinackerweg 16","7"],["7510","Hypothekarzinsen 16","7"],["7511","Baurechtszins 16","7"],
-  ["7520","Liegenschaftsunterhalt 16","7"],["7521","Liegenschaftssteuern und Vers.16","7"],["7530","Abschreibungen Liegenschaft 16","7"],
-  ["7600","Mietzinseinnahmen 14","7"],["7610","Hypothekarzinsen 14","7"],["7611","Baurechtszins 14","7"],
-  ["7620","Liegenschaftsunterhalt 14","7"],["7621","Liegenschaftssteuern und Vers. 14","7"],["7622","Nebenkosten Heizung/Strom 14","7"],
-  ["7630","Abschreibung Liegenschaft 14","7"],["7900","Gewinne aus Finanzanlagen","7"],["7910","Gewinne aus mobilen Sachanlagen","7"],
-  ["7920","Gewinne aus immobilen Sachanlagen","7"],
-  ["8000","Ausserordentlicher Ertrag","8"],["8010","Ausserordentlicher Aufwand","8"],["8700","Sonstiger betriebsfremder Ertrag","8"],
-  ["8710","Sonstiger betriebsfremder Aufwand","8"],["8900","Steuern","8"]
-];
-const MWST_CODES = [
-  {code:"Ust81", satz:8.1, label:"Umsatzsteuer Normalsatz 8.1%"},
-  {code:"VSB81", satz:8.1, label:"Vorsteuer Betriebsaufwand 8.1%"},
-  {code:"VSM81", satz:8.1, label:"Vorsteuer Material/Dienstleistung 8.1%"},
-  {code:"VSB26", satz:2.6, label:"Vorsteuer reduziert 2.6%"},
-  {code:"VSB38", satz:3.8, label:"Vorsteuer Sondersatz 3.8%"},
-  {code:"VSB00", satz:0, label:"Nicht steuerbar / befreit 0%"}
-];
-// Mod10-rekursiv-Prüfziffer nach Schweizer Zahlungsstandard (für QR-Referenznummern).
-// Offizielle Tabelle der SIX Implementation Guidelines.
-const MOD10_TABLE = [
-  [0,9,4,6,8,2,7,1,3,5],[9,4,6,8,2,7,1,3,5,0],[4,6,8,2,7,1,3,5,0,9],[6,8,2,7,1,3,5,0,9,4],
-  [8,2,7,1,3,5,0,9,4,6],[2,7,1,3,5,0,9,4,6,8],[7,1,3,5,0,9,4,6,8,2],[1,3,5,0,9,4,6,8,2,7],
-  [3,5,0,9,4,6,8,2,7,1],[5,0,9,4,6,8,2,7,1,3]
-];
-function mod10CheckDigit(digits){
-  var carry = 0;
-  for(var i=0;i<digits.length;i++){ carry = MOD10_TABLE[carry][parseInt(digits[i],10)]; }
-  return [0,9,8,7,6,5,4,3,2,1][carry];
-}
-// QR-Referenznummer (QRR) aus der Rechnungsnummer ableiten: nur Ziffern verwenden,
-// auf 26 Stellen auffüllen + Mod10-Prüfziffer anhängen = 27 Stellen total.
-function qrReferenzAusRechnungsnummer(nummer){
-  var ziffern = String(nummer||"").replace(/\D/g,"");
-  ziffern = ziffern.padStart(26,"0").slice(-26);
-  return ziffern + mod10CheckDigit(ziffern);
-}
-function formatReferenzAnzeige(ref){
-  // In 5er-Gruppen von rechts, wie auf der Schweizer QR-Rechnung üblich.
-  var rev = ref.split("").reverse().join("");
-  var grouped = rev.match(/.{1,5}/g).join(" ");
-  return grouped.split("").reverse().join("");
-}
 // Fallback-Sollstunden pro Werktag, wenn einem Mitarbeiter (noch) kein Zeitmodell zugewiesen ist.
 const FALLBACK_DAILY_HOURS = 8.4;
 
@@ -2733,15 +2236,6 @@ let artenSeeded = false;
 let unsubAbteilungen = null;
 let abtSeeded = false;
 let unsubArtikelStamm = null;
-let unsubRechnungen = null;
-let unsubLieferantenrechnungen = null;
-let unsubKonten = null;
-let unsubBuchhaltungSettings = null;
-let buchhaltungSubscribed = false;
-let unsubBuchungen = null;
-let unsubZahlungslaeufe = null;
-let unsubLohnimporte = null;
-
 onAuthStateChanged(auth, async user => {
   if(user){
     $('#login-screen').style.display = 'none';
@@ -2753,11 +2247,7 @@ onAuthStateChanged(auth, async user => {
       const roleSnap = await getDoc(doc(db, 'roles', user.uid));
       var roleVal = roleSnap.exists() ? roleSnap.data().role : null;
       state.isAdmin = roleVal === 'admin';
-      // Buchhaltung: Admins (Geschäftsleitung) haben immer Zugriff + Freigaberecht; zusätzlich
-      // kann eine Bürokraft die Rolle "buchhaltung" erhalten (erfassen, aber keine Freigabe
-      // über der Schwelle in buchhaltungSettings.freigabeSchwelle).
-      state.isBuchhaltung = state.isAdmin || roleVal === 'buchhaltung';
-    }catch(e){ console.error('Rolle konnte nicht geladen werden', e); state.isAdmin = false; state.isBuchhaltung = false; }
+    }catch(e){ console.error('Rolle konnte nicht geladen werden', e); state.isAdmin = false; }
     applyRoleVisibility();
     if(unsubOrders) unsubOrders();
     if(unsubStaff) unsubStaff();
@@ -2817,49 +2307,37 @@ onAuthStateChanged(auth, async user => {
 
 // Blendet Reiter je nach Rolle ein/aus: Mitarbeiter sehen nur Stempeluhr, Lager, Personal;
 // Admin/Produktionsleitung sieht weiterhin alles.
-// Buchhaltung vorübergehend ausgeblendet. Zum Wiedereinblenden auf true setzen.
-var BUCHHALTUNG_AKTIV = false;
 // Stempelsystem (Zeiterfassung, Stunden-/Feriensaldo, Einstempeln über den Wochenplan) vorübergehend
 // ausgeblendet — läuft aktuell über ein separates Programm. Zum Wiedereinblenden auf true setzen.
 var STEMPEL_AKTIV = false;
 var STEMPEL_VIEWS = ["zeit","saldo"];
 // Feriensaldo (Ansicht, Gutschrift, Abbuchung bei Ferien/Betriebsferien) vorübergehend ausgeschaltet.
 var FERIENSALDO_AKTIV = false;
-// Nachkalkulation vorübergehend ausgeblendet. Zum Wiedereinblenden auf true setzen.
-var NACHKALK_AKTIV = false;
 // Artikel (Lager) vorübergehend ausgeblendet. Zum Wiedereinblenden auf true setzen.
 var ARTIKEL_AKTIV = false;
 window.__ARTIKEL_AKTIV = ARTIKEL_AKTIV; // Lager-Modul lädt nur, wenn Artikel aktiv (spart Lesevorgänge)
 var START_VIEW = STEMPEL_AKTIV ? "zeit" : "staff";
 function applyRoleVisibility(){
-  var adminOnlyTabs = ["table","verwaltung","einstellungen","saldo","auftragskosten"];
-  var buchhaltungOnlyTabs = ["buchhaltung"];
+  var adminOnlyTabs = ["table","verwaltung","einstellungen","saldo"];
   document.querySelectorAll("#sidebar .side-item[data-view]").forEach(b=>{
     var isAdminOnly = adminOnlyTabs.indexOf(b.dataset.view) !== -1;
-    var isBuchhaltungOnly = buchhaltungOnlyTabs.indexOf(b.dataset.view) !== -1;
-    var hidden = (isAdminOnly && !state.isAdmin) || (isBuchhaltungOnly && !state.isBuchhaltung) || (!STEMPEL_AKTIV && STEMPEL_VIEWS.indexOf(b.dataset.view) !== -1) || (!NACHKALK_AKTIV && b.dataset.view === "auftragskosten") || (!ARTIKEL_AKTIV && b.dataset.view === "lager");
+    var hidden = (isAdminOnly && !state.isAdmin) || (!STEMPEL_AKTIV && STEMPEL_VIEWS.indexOf(b.dataset.view) !== -1) || (!ARTIKEL_AKTIV && b.dataset.view === "lager");
     // Mitarbeiter (keine Admins) sehen nur noch die Personalplanung
     if(!state.isAdmin && b.dataset.view !== "staff") hidden = true;
     b.style.display = hidden ? "none" : "flex";
   });
   // Menü-Abschnitte ohne sichtbaren Eintrag (z. B. "Zeitverwaltung" für Mitarbeiter) ausblenden
   document.querySelectorAll("#sidebar .side-section").forEach(sec=>{
-    if(sec.dataset.section === "buchhaltung") return;
     var vis = Array.prototype.some.call(sec.querySelectorAll(".side-item[data-view]"), function(x){ return x.style.display !== "none"; });
     sec.style.display = vis ? "" : "none";
   });
-  var buchhaltungSection = document.querySelector('.side-section[data-section="buchhaltung"]');
-  if(buchhaltungSection) buchhaltungSection.style.display = (BUCHHALTUNG_AKTIV && state.isBuchhaltung) ? "" : "none";
   // Falls ein Mitarbeiter gerade auf einer für ihn ausgeblendeten Ansicht steht, auf die Stempeluhr wechseln.
-  if((!state.isAdmin && adminOnlyTabs.indexOf(state.view) !== -1) || (!state.isBuchhaltung && buchhaltungOnlyTabs.indexOf(state.view) !== -1)){
+  if((!state.isAdmin && adminOnlyTabs.indexOf(state.view) !== -1)){
     state.view = START_VIEW;
   }
-  if(!BUCHHALTUNG_AKTIV && state.view === "buchhaltung") state.view = START_VIEW;
   if(!STEMPEL_AKTIV && STEMPEL_VIEWS.indexOf(state.view) !== -1) state.view = START_VIEW;
-  if(!NACHKALK_AKTIV && state.view === "auftragskosten") state.view = START_VIEW;
   if(!ARTIKEL_AKTIV && state.view === "lager") state.view = START_VIEW;
   if(!state.isAdmin && state.view !== "staff") state.view = "staff";
-  if(BUCHHALTUNG_AKTIV && state.isBuchhaltung) subscribeBuchhaltung();
   render();
 }
 
@@ -2881,77 +2359,6 @@ function subscribeOrders(){
   });
 }
 
-// ---- Buchhaltung: Stammdaten + Debitoren/Kreditoren ----
-async function seedKontenplanIfEmpty(){
-  try{
-    const snap = await getDoc(doc(db, 'meta', 'kontenplanSeeded'));
-    if(snap.exists()) return;
-    for(var i=0;i<KONTENPLAN_SEED.length;i++){
-      var row = KONTENPLAN_SEED[i];
-      await setDoc(doc(db, KONTEN_COLLECTION, row[0]), { nummer: row[0], bezeichnung: row[1], klasse: row[2] });
-    }
-    await setDoc(doc(db, 'meta', 'kontenplanSeeded'), { seededAt: Date.now() });
-  }catch(e){ console.error('Kontenplan-Import fehlgeschlagen', e); }
-}
-function subscribeBuchhaltung(){
-  if(buchhaltungSubscribed) return;
-  buchhaltungSubscribed = true;
-  seedKontenplanIfEmpty();
-  unsubRechnungen = onSnapshot(query(collection(db, RECHNUNGEN_COLLECTION), orderBy('nummer', 'desc')), snap => {
-    state.rechnungen = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
-    render();
-  }, err => console.error(err));
-  unsubLieferantenrechnungen = onSnapshot(query(collection(db, LIEFERANTENRECHNUNGEN_COLLECTION), orderBy('erfasstAm', 'desc')), snap => {
-    state.lieferantenrechnungen = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
-    render();
-  }, err => console.error(err));
-  unsubKonten = onSnapshot(query(collection(db, KONTEN_COLLECTION), orderBy('nummer')), snap => {
-    state.konten = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
-    render();
-  }, err => console.error(err));
-  unsubBuchhaltungSettings = onSnapshot(doc(db, BUCHHALTUNG_SETTINGS_DOC[0], BUCHHALTUNG_SETTINGS_DOC[1]), snap => {
-    if(snap.exists()) state.buchhaltungSettings = Object.assign({ freigabeSchwelle: 5000, firma:"", strasse:"", plz:"", ort:"", iban:"" }, snap.data());
-    render();
-  }, err => console.error(err));
-  unsubBuchungen = onSnapshot(query(collection(db, BUCHUNGEN_COLLECTION), orderBy('datum', 'desc')), snap => {
-    state.buchungen = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
-    render();
-  }, err => console.error(err));
-  unsubZahlungslaeufe = onSnapshot(query(collection(db, ZAHLUNGSLAEUFE_COLLECTION), orderBy('erstelltAm', 'desc')), snap => {
-    state.zahlungslaeufe = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
-    render();
-  }, err => console.error(err));
-  unsubLohnimporte = onSnapshot(query(collection(db, LOHNIMPORTE_COLLECTION), orderBy('erstelltAm', 'desc')), snap => {
-    state.lohnimporte = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
-    render();
-  }, err => console.error(err));
-}
-// Legt einen einfachen Buchungssatz im Hauptbuch an (Soll/Haben je ein Konto, wie bei einer
-// Grundbuchhaltung ohne Mehrfachkontierung). Wird automatisch bei den zentralen Belegvorgängen
-// ausgelöst (Rechnung erstellt/bezahlt, Kreditorenrechnung erfasst/bezahlt).
-async function legeBuchung(text, sollKonto, habenKonto, betrag, belegRef){
-  if(!betrag || betrag<=0) return;
-  try{
-    await addDoc(collection(db, BUCHUNGEN_COLLECTION), {
-      datum: toISO(new Date()), text: text, soll: sollKonto, haben: habenKonto, betrag: betrag,
-      belegRef: belegRef || "", erstelltAm: Date.now(), erstelltVon: state.currentName
-    });
-  }catch(e){ console.error("Buchung fehlgeschlagen", e); }
-}
-// Rechnungsnummernkreis neu ab 1.1.2027: Format "<Jahr>-<4-stellig>", z.B. "2027-0001".
-// Läuft als Transaktion über einen Zählerdocument pro Jahr, damit zwei gleichzeitige
-// Erfassungen nie dieselbe Nummer erhalten.
-async function naechsteRechnungsnummer(){
-  var jahr = new Date().getFullYear();
-  if(jahr < 2027) jahr = 2027; // Nummernkreis beginnt erst zum 1.1.2027 neu
-  var counterRef = doc(db, 'zaehler', 'rechnungsnummer_' + jahr);
-  return runTransaction(db, async tx => {
-    var snap = await tx.get(counterRef);
-    var naechste = snap.exists() ? (snap.data().naechste || 1) : 1;
-    tx.set(counterRef, { naechste: naechste + 1 }, { merge: true });
-    return jahr + '-' + String(naechste).padStart(4, '0');
-  });
-}
 function subscribeKunden(){
   const q = query(collection(db, KUNDEN_COLLECTION), orderBy('firma'));
   unsubKunden = onSnapshot(q, snap => {
@@ -3080,7 +2487,6 @@ function subscribeAllTime(){
     state.allTime = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
     if(state.view === "zeit") renderZeitOverview();
     if(state.view === "ferien") renderFerienPage();
-    if(state.view === "auftragskosten") renderAuftragskostenPage();
     scheduleAutoBookUeberstunden();
     scheduleAutoBookFerienanspruch();
   }, err => { console.error(err); });
@@ -3150,12 +2556,7 @@ function subscribeTerminserien(){
 
 /* ---------- App state & helpers ---------- */
 
-var state = { orders: [], staff: [], assignments: [], myTime: [], allTime: [], profiles: [], absences: [], zeitmodelle: [], betriebsferien: [], feiertage: [], terminserien: [], kunden: [], kostenartenStamm: [], kostenstellen: [], artikelStamm: [], isAdmin: false, currentUid: null, currentName: "", view: "staff", filter: "alle", refDate: toISO(new Date()), staffRefDate: toISO(new Date()), ferienRefDate: toISO(new Date()), monatsrapportDate: toISO(new Date()), editingId: null, modalKostenarten: [], modalArtikel: [], modalAssignArtikel: [], modalTodos: [], modalLieferungen: [], einsatzarten: [], abteilungen: [], tableSort: { field: "orderNumber", dir: "asc" }, tableSearch: "", assignEmployeeId: null, assignDate: null, editingAssignId: null, editingKundeId: null, zeitLastOrderText: "", zeitLastOrderId: "", staffMobileDay: null, akOrderId: null, akFilter: "offen", akNk: {},
-  // ---- Buchhaltung ----
-  rechnungen: [], lieferantenrechnungen: [], konten: [], buchungen: [], zahlungslaeufe: [], lohnimporte: [], buchhaltungTab: "debitoren", isBuchhaltung: false,
-  buchhaltungSettings: { freigabeSchwelle: 5000, firma: "", strasse: "", plz: "", ort: "", iban: "" },
-  editingRechnungId: null, editingKreditorId: null, rechnungOrderId: null, kreditorOrderId: null,
-  kreditorBelegDataUrl: null, kreditorBelegName: "", mwstQuartal: mwstAktuellesQuartal(), lohnImportPreview: null, lohnImportFileName: ""
+var state = { orders: [], staff: [], assignments: [], myTime: [], allTime: [], profiles: [], absences: [], zeitmodelle: [], betriebsferien: [], feiertage: [], terminserien: [], kunden: [], kostenartenStamm: [], kostenstellen: [], artikelStamm: [], isAdmin: false, currentUid: null, currentName: "", view: "staff", filter: "alle", refDate: toISO(new Date()), staffRefDate: toISO(new Date()), ferienRefDate: toISO(new Date()), monatsrapportDate: toISO(new Date()), editingId: null, modalKostenarten: [], modalArtikel: [], modalAssignArtikel: [], modalTodos: [], modalLieferungen: [], einsatzarten: [], abteilungen: [], tableSort: { field: "orderNumber", dir: "asc" }, tableSearch: "", assignEmployeeId: null, assignDate: null, editingAssignId: null, editingKundeId: null, zeitLastOrderText: "", zeitLastOrderId: "", staffMobileDay: null
 };
 
 function toISO(d){ var y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,"0"), day=String(d.getDate()).padStart(2,"0"); return y+"-"+m+"-"+day; }
@@ -3438,10 +2839,8 @@ var HEADER_INFO = {
   table: ["Übersicht", "Übersicht für die Produktionsleitung"],
   kunden: ["Kunden", "Kundenstamm für Aufträge"],
   staff: ["Personalplanung", "Mitarbeiter den Aufträgen zuteilen"],
-  auftragskosten: ["Nachkalkulation", "Soll/Ist pro Auftrag und Kostenart"],
   lager: ["Artikelsammlung", "Lagerbestand und Artikel"],
-  verwaltung: ["Verwaltung", "Nutzerkonten und Mitarbeiter verwalten"],
-  buchhaltung: ["Buchhaltung", "Debitoren, Kreditoren und Stammdaten"]
+  verwaltung: ["Verwaltung", "Nutzerkonten und Mitarbeiter verwalten"]
 };
 var lastRenderedView = null;
 function render(){
@@ -3455,9 +2854,6 @@ function render(){
   var isSaldo = state.view === "saldo";
   var isEinstellungen = state.view === "einstellungen";
   var isVerwaltung = state.view === "verwaltung";
-  var isBuchhaltung = state.view === "buchhaltung";
-  var isAK = state.view === "auftragskosten";
-  $("#auftragskosten-page").style.display = isAK ? "block" : "none";
   $("#table-page").style.display = isTable ? "block" : "none";
   $("#kunden-page").style.display = isKunden ? "block" : "none";
   $("#staff-page").style.display = isStaff ? "block" : "none";
@@ -3467,7 +2863,6 @@ function render(){
   $("#saldo-page").style.display = isSaldo ? "block" : "none";
   $("#einstellungen-page").style.display = isEinstellungen ? "block" : "none";
   $("#verwaltung-page").style.display = isVerwaltung ? "block" : "none";
-  $("#buchhaltung-page").style.display = isBuchhaltung ? "block" : "none";
   // Offene Sheets (z.B. Artikel-Detail im Lager, "Nutzer entfernen" in der Verwaltung) nur
   // beim tatsächlichen Reiter-Wechsel schliessen — nicht bei jedem render(), das z.B. durch
   // einen Firestore-Snapshot ausgelöst wird, sonst verschwindet ein gerade geöffnetes Sheet
@@ -3476,7 +2871,7 @@ function render(){
     document.querySelectorAll(".overlay").forEach(o=>o.remove());
   }
   lastRenderedView = state.view;
-  var hideToolbar = (isKunden || isStaff || isLager || isZeit || isFerien || isSaldo || isEinstellungen || isVerwaltung || isBuchhaltung || isAK);
+  var hideToolbar = (isKunden || isStaff || isLager || isZeit || isFerien || isSaldo || isEinstellungen || isVerwaltung);
   $("#filter-chips").style.display = hideToolbar ? "none" : "inline-flex";
   $("#add-btn").style.display = hideToolbar ? "none" : "inline-block";
   if(isTable){ renderTable(); return; }
@@ -3488,12 +2883,10 @@ function render(){
   if(isSaldo){ renderFerienSaldoPanel(); return; }
   if(isEinstellungen){ renderZeitmodellePanel(); renderBetriebsferienPanel(); renderFeiertagePanel(); renderKostenartenStammPanel(); renderKostenstellenPanel(); renderArtenPanel(); renderAbteilungenPanel(); return; }
   if(isVerwaltung){ renderVerwaltungZeitmodellPanel(); renderTerminserienPanel(); renderMitarbeiterEditPanel(); return; }
-  if(isBuchhaltung){ renderBuchhaltungPage(); return; }
-  if(isAK){ renderAuftragskostenPage(); return; }
 }
 function renderHeader(){
   document.querySelectorAll("#sidebar .side-item[data-view]").forEach(b=>{
-    var active = b.dataset.view===state.view && (!b.dataset.buchhaltungTab || b.dataset.buchhaltungTab===state.buchhaltungTab);
+    var active = b.dataset.view===state.view;
     b.classList.toggle("active", active);
   });
   var chipsHtml = '<button data-filter="alle">Alle</button>' + abteilungenList().map(a=>'<button data-filter="' + escapeHtml(a.key) + '">' + escapeHtml(a.name) + '</button>').join("");
@@ -5790,1204 +5183,12 @@ $("#kunde-delete-btn").addEventListener("click", async ()=>{
   catch(err){ console.error(err); toast("Löschen fehlgeschlagen."); }
 });
 
-/* ========== Buchhaltung ========== */
-function formatCHF(n){ return (Number(n)||0).toLocaleString('de-CH', {minimumFractionDigits:2, maximumFractionDigits:2}); }
-function orderDisplayNameSafe(o){ return o ? (typeof orderDisplayName==="function" ? orderDisplayName(o) : (o.customer||"")) : ""; }
-
-function renderBuchhaltungPage(){
-  document.querySelectorAll("#bh-tabbar .bh-tab").forEach(b=>b.classList.toggle("active", b.dataset.bhTab===state.buchhaltungTab));
-  $("#bh-debitoren-panel").style.display = state.buchhaltungTab==="debitoren" ? "block" : "none";
-  $("#bh-kreditoren-panel").style.display = state.buchhaltungTab==="kreditoren" ? "block" : "none";
-  $("#bh-stammdaten-panel").style.display = state.buchhaltungTab==="stammdaten" ? "block" : "none";
-  if(state.buchhaltungTab==="debitoren") renderDebitorenPanel();
-  else if(state.buchhaltungTab==="kreditoren") renderKreditorenPanel();
-  else renderStammdatenPanel();
-}
-
-function renderDebitorenPanel(){
-  var tbody = $("#bh-debitoren-tbody");
-  if(!tbody) return;
-  var search = ($("#bh-debitoren-search").value||"").trim().toLowerCase();
-  var rows = state.rechnungen.slice();
-  if(search){
-    rows = rows.filter(r => (r.nummer||"").toLowerCase().includes(search) || (r.orderNumber||"").toLowerCase().includes(search) || (r.kunde||"").toLowerCase().includes(search));
-  }
-  if(rows.length===0){ tbody.innerHTML = '<tr class="ov-empty-row"><td colspan="8">Noch keine Rechnungen erfasst.</td></tr>'; return; }
-  tbody.innerHTML = rows.map(r=>{
-    var total = (Number(r.betrag)||0) * (1 + (Number(r.mwstSatz)||0)/100);
-    return '<tr data-id="' + r.id + '">' +
-      '<td data-label="Nummer"><strong>' + escapeHtml(r.nummer||"") + '</strong></td>' +
-      '<td data-label="Datum">' + escapeHtml(r.datum||"") + '</td>' +
-      '<td data-label="Auftrag">' + escapeHtml(r.orderNumber||"–") + '</td>' +
-      '<td data-label="Kunde">' + escapeHtml(r.kunde||"") + '</td>' +
-      '<td data-label="Typ">' + (r.typ==="akonto" ? "Akonto" : "Schlussrechnung") + '</td>' +
-      '<td data-label="Betrag">CHF ' + formatCHF(total) + '</td>' +
-      '<td data-label="Status"><span class="bh-status ' + (r.status||"offen") + '">' + (r.status==="bezahlt"?"Bezahlt":"Offen") + '</span></td>' +
-      '<td style="text-align:right;"><button type="button" class="btn" data-edit-rechnung="' + r.id + '">Öffnen</button></td>' +
-      '</tr>';
-  }).join("");
-}
-$("#bh-debitoren-search").addEventListener("input", renderDebitorenPanel);
-
-function renderKreditorenPanel(){
-  var tbody = $("#bh-kreditoren-tbody");
-  if(!tbody) return;
-  var search = ($("#bh-kreditoren-search").value||"").trim().toLowerCase();
-  var rows = state.lieferantenrechnungen.slice();
-  if(search){
-    rows = rows.filter(r => (r.lieferant||"").toLowerCase().includes(search) || (r.rechnungsnummer||"").toLowerCase().includes(search) || (r.orderNumber||"").toLowerCase().includes(search));
-  }
-  if(rows.length===0){ tbody.innerHTML = '<tr class="ov-empty-row"><td colspan="8">Noch keine Kreditorenrechnungen erfasst.</td></tr>'; return; }
-  tbody.innerHTML = rows.map(r=>{
-    var statusLabelK = r.status==="bezahlt" ? "Bezahlt" : (r.status==="freigegeben" ? "Freigegeben" : "Offen");
-    return '<tr data-id="' + r.id + '">' +
-      '<td data-label="Lieferant"><strong>' + escapeHtml(r.lieferant||"") + '</strong></td>' +
-      '<td data-label="Rechnungsnr.">' + escapeHtml(r.rechnungsnummer||"") + '</td>' +
-      '<td data-label="Auftrag">' + escapeHtml(r.orderNumber||"–") + '</td>' +
-      '<td data-label="Konto">' + escapeHtml((r.konto||"") + (r.kontoBezeichnung?(" – "+r.kontoBezeichnung):"")) + '</td>' +
-      '<td data-label="Betrag">CHF ' + formatCHF((Number(r.betrag)||0)*(1+(Number(r.mwstSatz)||0)/100)) + '</td>' +
-      '<td data-label="Fällig">' + escapeHtml(r.faelligkeitsdatum||"–") + '</td>' +
-      '<td data-label="Status"><span class="bh-status ' + (r.status||"offen") + '">' + statusLabelK + '</span></td>' +
-      '<td style="text-align:right;"><button type="button" class="btn" data-edit-kreditor="' + r.id + '">Öffnen</button></td>' +
-      '</tr>';
-  }).join("");
-}
-$("#bh-kreditoren-search").addEventListener("input", renderKreditorenPanel);
-
-function renderStammdatenPanel(){
-  var tbody = $("#bh-konten-tbody");
-  if(tbody){
-    var search = ($("#bh-konten-search").value||"").trim().toLowerCase();
-    var rows = state.konten.slice().sort((a,b)=>(a.nummer||"").localeCompare(b.nummer||"", undefined, {numeric:true}));
-    if(search) rows = rows.filter(k=>(k.nummer||"").toLowerCase().includes(search) || (k.bezeichnung||"").toLowerCase().includes(search));
-    tbody.innerHTML = rows.length ? rows.map(k=>
-      '<tr><td>' + escapeHtml(k.nummer||"") + '</td><td>' + escapeHtml(k.bezeichnung||"") + '</td><td>' + escapeHtml(k.klasse||"") + '</td>' +
-      '<td style="text-align:right;"><button type="button" class="btn" data-delete-konto="' + k.id + '">Löschen</button></td></tr>'
-    ).join("") : '<tr class="ov-empty-row"><td colspan="4">Keine Konten gefunden.</td></tr>';
-  }
-  var mwstBody = $("#bh-mwst-tbody");
-  if(mwstBody){
-    mwstBody.innerHTML = MWST_CODES.map(m=>'<tr><td>' + m.code + '</td><td>' + m.satz + '%</td><td>' + escapeHtml(m.label) + '</td></tr>').join("");
-  }
-  var schwelleInput = $("#bh-freigabe-schwelle");
-  if(schwelleInput && document.activeElement !== schwelleInput){
-    schwelleInput.value = state.buchhaltungSettings.freigabeSchwelle != null ? state.buchhaltungSettings.freigabeSchwelle : 5000;
-  }
-  if(document.activeElement !== $("#bh-firma-name")) $("#bh-firma-name").value = state.buchhaltungSettings.firma||"";
-  if(document.activeElement !== $("#bh-firma-strasse")) $("#bh-firma-strasse").value = state.buchhaltungSettings.strasse||"";
-  if(document.activeElement !== $("#bh-firma-plz")) $("#bh-firma-plz").value = state.buchhaltungSettings.plz||"";
-  if(document.activeElement !== $("#bh-firma-ort")) $("#bh-firma-ort").value = state.buchhaltungSettings.ort||"";
-  if(document.activeElement !== $("#bh-firma-iban")) $("#bh-firma-iban").value = state.buchhaltungSettings.iban||"";
-
-  var zlBody = $("#bh-zahlungslauf-tbody");
-  if(zlBody){
-    zlBody.innerHTML = state.zahlungslaeufe.length ? state.zahlungslaeufe.map(z=>
-      '<tr><td>' + escapeHtml(z.datum||"") + '</td><td>' + (z.anzahl||0) + '</td><td>CHF ' + formatCHF(z.total) + '</td>' +
-      '<td style="text-align:right;"><button type="button" class="btn" data-dl-zahlungslauf="' + z.id + '">pain.001 herunterladen</button></td></tr>'
-    ).join("") : '<tr class="ov-empty-row"><td colspan="4">Noch kein Zahlungslauf erstellt.</td></tr>';
-  }
-
-  var lohnBody = $("#bh-lohnimporte-tbody");
-  if(lohnBody){
-    lohnBody.innerHTML = state.lohnimporte.length ? state.lohnimporte.map(li=>
-      '<tr><td>' + escapeHtml(li.datum||"") + '</td><td>' + escapeHtml(li.dateiname||"") + '</td><td>' + (li.anzahl||0) + '</td><td>CHF ' + formatCHF(li.total) + '</td><td>' + escapeHtml(li.erstelltVon||"") + '</td></tr>'
-    ).join("") : '<tr class="ov-empty-row"><td colspan="5">Noch kein Lohnimport durchgeführt.</td></tr>';
-  }
-
-  if(document.activeElement !== $("#bh-mwst-quartal")) $("#bh-mwst-quartal").value = state.mwstQuartal;
-  renderMwstUebersicht();
-  renderFibuUebersicht();
-}
-function parseQuartal(q){
-  var m = /^(\d{4})-Q([1-4])$/.exec(q||"");
-  if(!m) return null;
-  var jahr = Number(m[1]), quartal = Number(m[2]);
-  var startMonat = (quartal-1)*3;
-  var von = new Date(jahr, startMonat, 1);
-  var bis = new Date(jahr, startMonat+3, 0);
-  return { von: toISO(von), bis: toISO(bis) };
-}
-function renderMwstUebersicht(){
-  var el = $("#bh-mwst-uebersicht");
-  if(!el) return;
-  var range = parseQuartal(state.mwstQuartal);
-  if(!range){ el.innerHTML = '<div style="font-size:12px;color:var(--text-muted);">Quartal im Format "2027-Q1" eingeben.</div>'; return; }
-  var rechnungenImQuartal = state.rechnungen.filter(r=>r.datum && r.datum>=range.von && r.datum<=range.bis);
-  var umsatzNetto = rechnungenImQuartal.reduce((s,r)=>s+(Number(r.betrag)||0), 0);
-  var umsatzsteuer = rechnungenImQuartal.reduce((s,r)=>s+(Number(r.betrag)||0)*(Number(r.mwstSatz)||0)/100, 0);
-  var kreditorenImQuartal = state.lieferantenrechnungen.filter(r=>r.erfasstAm && toISO(new Date(r.erfasstAm))>=range.von && toISO(new Date(r.erfasstAm))<=range.bis);
-  var vorsteuer = kreditorenImQuartal.reduce((s,r)=>s+(Number(r.betrag)||0)*(Number(r.mwstSatz)||0)/100, 0);
-  var zahllast = umsatzsteuer - vorsteuer;
-  el.innerHTML =
-    '<table class="overview-table" style="margin-top:8px;"><tbody>' +
-    '<tr><td>Umsatz netto (' + rechnungenImQuartal.length + ' Rechnungen)</td><td style="text-align:right;">CHF ' + formatCHF(umsatzNetto) + '</td></tr>' +
-    '<tr><td>Umsatzsteuer (geschuldet)</td><td style="text-align:right;">CHF ' + formatCHF(umsatzsteuer) + '</td></tr>' +
-    '<tr><td>Vorsteuer (abziehbar, ' + kreditorenImQuartal.length + ' Kreditorenrechnungen)</td><td style="text-align:right;">CHF ' + formatCHF(vorsteuer) + '</td></tr>' +
-    '<tr style="font-weight:700;"><td>Zahllast an die ESTV</td><td style="text-align:right;">CHF ' + formatCHF(zahllast) + '</td></tr>' +
-    '</tbody></table>';
-}
-$("#bh-mwst-quartal").addEventListener("input", e=>{ state.mwstQuartal = e.target.value.trim(); renderMwstUebersicht(); });
-function renderFibuUebersicht(){
-  var el = $("#bh-fibu-uebersicht");
-  if(!el) return;
-  var salden = {};
-  state.buchungen.forEach(b=>{
-    salden[b.soll] = (salden[b.soll]||0) + (Number(b.betrag)||0);
-    salden[b.haben] = (salden[b.haben]||0) - (Number(b.betrag)||0);
-  });
-  var kontoName = function(nr){ var k = state.konten.find(x=>x.nummer===nr); return k ? k.bezeichnung : nr; };
-  var aktiven=0, passiven=0, ertrag=0, aufwand=0;
-  Object.keys(salden).forEach(function(nr){
-    var klasse = (state.konten.find(k=>k.nummer===nr)||{}).klasse;
-    var val = salden[nr];
-    if(klasse==="1") aktiven += val;
-    else if(klasse==="2") passiven += -val;
-    else if(klasse==="3") ertrag += -val;
-    else if(klasse==="4"||klasse==="5"||klasse==="6") aufwand += val;
-  });
-  var gewinn = ertrag - aufwand;
-  var rows = Object.keys(salden).filter(nr=>Math.abs(salden[nr])>0.005).sort().map(function(nr){
-    return '<tr><td>' + escapeHtml(nr) + ' – ' + escapeHtml(kontoName(nr)) + '</td><td style="text-align:right;">CHF ' + formatCHF(salden[nr]) + '</td></tr>';
-  }).join("");
-  el.innerHTML =
-    '<table class="overview-table" style="margin-top:8px;"><tbody>' +
-    '<tr><td>Aktiven (Konten Klasse 1)</td><td style="text-align:right;">CHF ' + formatCHF(aktiven) + '</td></tr>' +
-    '<tr><td>Passiven inkl. Kreditoren (Konten Klasse 2)</td><td style="text-align:right;">CHF ' + formatCHF(passiven) + '</td></tr>' +
-    '<tr><td>Ertrag (Konten Klasse 3)</td><td style="text-align:right;">CHF ' + formatCHF(ertrag) + '</td></tr>' +
-    '<tr><td>Aufwand (Konten Klasse 4–6)</td><td style="text-align:right;">CHF ' + formatCHF(aufwand) + '</td></tr>' +
-    '<tr style="font-weight:700;"><td>Betriebsergebnis (vereinfacht)</td><td style="text-align:right;">CHF ' + formatCHF(gewinn) + '</td></tr>' +
-    '</tbody></table>' +
-    '<h3 style="font-size:13px;margin:14px 0 6px;">Kontosalden</h3>' +
-    '<table class="overview-table"><tbody>' + (rows||'<tr class="ov-empty-row"><td colspan="2">Noch keine Buchungen.</td></tr>') + '</tbody></table>';
-}
-$("#bh-firma-save-btn").addEventListener("click", async ()=>{
-  try{
-    await setDoc(doc(db, BUCHHALTUNG_SETTINGS_DOC[0], BUCHHALTUNG_SETTINGS_DOC[1]), {
-      firma: $("#bh-firma-name").value.trim(), strasse: $("#bh-firma-strasse").value.trim(),
-      plz: $("#bh-firma-plz").value.trim(), ort: $("#bh-firma-ort").value.trim(), iban: $("#bh-firma-iban").value.replace(/\s+/g,"").toUpperCase()
-    }, { merge: true });
-    toast("Firmendaten gespeichert.");
-  }catch(err){ console.error(err); toast("Speichern fehlgeschlagen."); }
-});
-$("#bh-konten-search").addEventListener("input", renderStammdatenPanel);
-$("#bh-konten-tbody").addEventListener("click", async e=>{
-  var btn = e.target.closest("[data-delete-konto]"); if(!btn) return;
-  if(!confirm("Dieses Konto wirklich löschen?")) return;
-  try{ await deleteDoc(doc(db, KONTEN_COLLECTION, btn.dataset.deleteKonto)); } catch(err){ console.error(err); toast("Löschen fehlgeschlagen."); }
-});
-$("#bh-freigabe-save-btn").addEventListener("click", async ()=>{
-  var val = Number($("#bh-freigabe-schwelle").value) || 0;
-  try{
-    await setDoc(doc(db, BUCHHALTUNG_SETTINGS_DOC[0], BUCHHALTUNG_SETTINGS_DOC[1]), { freigabeSchwelle: val }, { merge: true });
-    toast("Freigabe-Schwelle gespeichert.");
-  }catch(err){ console.error(err); toast("Speichern fehlgeschlagen."); }
-});
-
-/* ---- Konto-Modal ---- */
-var kontoBackdrop = $("#konto-modal-backdrop");
-$("#bh-konto-add-btn").addEventListener("click", ()=>{
-  $("#konto-nummer").value = ""; $("#konto-bezeichnung").value = ""; $("#konto-klasse").value = "4";
-  kontoBackdrop.classList.add("open");
-  setTimeout(()=>$("#konto-nummer").focus(),30);
-});
-$("#konto-cancel-btn").addEventListener("click", ()=> kontoBackdrop.classList.remove("open"));
-kontoBackdrop.addEventListener("click", e=>{ if(e.target===kontoBackdrop) kontoBackdrop.classList.remove("open"); });
-$("#konto-form").addEventListener("submit", async e=>{
-  e.preventDefault();
-  var nummer = $("#konto-nummer").value.trim();
-  var bezeichnung = $("#konto-bezeichnung").value.trim();
-  if(!nummer || !bezeichnung) return;
-  try{
-    await setDoc(doc(db, KONTEN_COLLECTION, nummer), { nummer: nummer, bezeichnung: bezeichnung, klasse: $("#konto-klasse").value });
-    kontoBackdrop.classList.remove("open");
-    toast("Konto gespeichert.");
-  }catch(err){ console.error(err); toast("Speichern fehlgeschlagen."); }
-});
-
-/* ---- Rechnung-Modal (Debitoren) ---- */
-var rechnungBackdrop = $("#rechnung-modal-backdrop");
-function populateRechnungMwstSelect(){
-  var sel = $("#rechnung-mwst");
-  sel.innerHTML = MWST_CODES.filter(m=>m.code.indexOf("Ust")===0 || m.code==="VSB00").map(m=>'<option value="' + m.satz + '">' + m.satz + '% (' + m.code + ')</option>').join("");
-  sel.value = "8.1";
-}
-function openRechnungModal(rechnung, presetOrderId){
-  state.editingRechnungId = rechnung ? rechnung.id : null;
-  state.rechnungOrderId = rechnung ? rechnung.orderId : (presetOrderId || null);
-  $("#rechnung-modal-title").textContent = rechnung ? ("Rechnung " + (rechnung.nummer||"")) : "Neue Rechnung";
-  populateRechnungMwstSelect();
-  var order = state.orders.find(o=>o.id===state.rechnungOrderId);
-  $("#rechnung-order-search").value = order ? (order.orderNumber + " – " + orderDisplayNameSafe(order)) : (rechnung ? (rechnung.orderNumber||"") : "");
-  $("#rechnung-order-list").innerHTML = state.orders.slice().sort((a,b)=>(a.orderNumber||"").localeCompare(b.orderNumber||"", undefined, {numeric:true})).map(o=>'<option value="' + escapeHtml(o.orderNumber) + ' – ' + escapeHtml(orderDisplayNameSafe(o)) + '">').join("");
-  $("#rechnung-order-info").textContent = order ? ("Kunde: " + (order.customer||"–") + (order.auftragswert ? (" · Auftragswert CHF " + formatCHF(order.auftragswert)) : "")) : "";
-  $("#rechnung-typ").value = rechnung ? (rechnung.typ||"schlussrechnung") : "schlussrechnung";
-  $("#rechnung-betrag").value = rechnung ? rechnung.betrag : (order ? (order.auftragswert||"") : "");
-  if(rechnung) $("#rechnung-mwst").value = rechnung.mwstSatz;
-  $("#rechnung-faellig").value = rechnung ? (rechnung.faelligkeitscode||"30") : "30";
-  $("#rechnung-bezahlt-btn").style.display = (rechnung && rechnung.status!=="bezahlt") ? "inline-block" : "none";
-  $("#rechnung-qr-btn").style.display = rechnung ? "inline-block" : "none";
-  updateRechnungTotalPreview();
-  rechnungBackdrop.classList.add("open");
-  setTimeout(()=>$(state.rechnungOrderId?"#rechnung-betrag":"#rechnung-order-search").focus(),30);
-}
-function closeRechnungModal(){ rechnungBackdrop.classList.remove("open"); state.editingRechnungId = null; state.rechnungOrderId = null; }
-function updateRechnungTotalPreview(){
-  var betrag = Number($("#rechnung-betrag").value)||0;
-  var satz = Number($("#rechnung-mwst").value)||0;
-  var total = betrag * (1+satz/100);
-  $("#rechnung-total-preview").textContent = "Total inkl. MWST: CHF " + formatCHF(total);
-}
-$("#rechnung-betrag").addEventListener("input", updateRechnungTotalPreview);
-$("#rechnung-mwst").addEventListener("change", updateRechnungTotalPreview);
-$("#bh-rechnung-add-btn").addEventListener("click", ()=>openRechnungModal(null, null));
-$("#rechnung-cancel-btn").addEventListener("click", closeRechnungModal);
-rechnungBackdrop.addEventListener("click", e=>{ if(e.target===rechnungBackdrop) closeRechnungModal(); });
-$("#rechnung-order-search").addEventListener("input", e=>{
-  var val = e.target.value;
-  var num = val.split(" – ")[0].trim();
-  var order = state.orders.find(o=>o.orderNumber===num);
-  state.rechnungOrderId = order ? order.id : null;
-  $("#rechnung-order-info").textContent = order ? ("Kunde: " + (order.customer||"–") + (order.auftragswert ? (" · Auftragswert CHF " + formatCHF(order.auftragswert)) : "")) : "";
-  if(order && !$("#rechnung-betrag").value) $("#rechnung-betrag").value = order.auftragswert||"";
-  updateRechnungTotalPreview();
-});
-$("#bh-debitoren-tbody").addEventListener("click", e=>{
-  var btn = e.target.closest("[data-edit-rechnung]"); if(!btn) return;
-  var r = state.rechnungen.find(x=>x.id===btn.dataset.editRechnung);
-  if(r) openRechnungModal(r, null);
-});
-$("#rechnung-bezahlt-btn").addEventListener("click", async ()=>{
-  if(!state.editingRechnungId) return;
-  var r = state.rechnungen.find(x=>x.id===state.editingRechnungId);
-  try{
-    await updateDoc(doc(db, RECHNUNGEN_COLLECTION, state.editingRechnungId), { status: "bezahlt", bezahltAm: Date.now() });
-    if(r){
-      var total = (Number(r.betrag)||0) * (1+(Number(r.mwstSatz)||0)/100);
-      await legeBuchung("Zahlungseingang Rechnung " + r.nummer, "1020", "1100", total, r.nummer);
-    }
-    closeRechnungModal();
-    toast("Als bezahlt markiert.");
-  }catch(err){ console.error(err); toast("Fehlgeschlagen."); }
-});
-$("#rechnung-qr-btn").addEventListener("click", ()=>{
-  var r = state.rechnungen.find(x=>x.id===state.editingRechnungId);
-  if(r) openQrBillOverlay(r);
-});
-$("#rechnung-form").addEventListener("submit", async e=>{
-  e.preventDefault();
-  var betrag = Number($("#rechnung-betrag").value);
-  if(!betrag || betrag<=0) return;
-  var order = state.orders.find(o=>o.id===state.rechnungOrderId);
-  var payload = {
-    orderId: state.rechnungOrderId || null,
-    orderNumber: order ? order.orderNumber : "",
-    kunde: order ? (order.customer||"") : "",
-    typ: $("#rechnung-typ").value,
-    betrag: betrag,
-    mwstSatz: Number($("#rechnung-mwst").value),
-    faelligkeitscode: $("#rechnung-faellig").value
-  };
-  try{
-    if(state.editingRechnungId){
-      await updateDoc(doc(db, RECHNUNGEN_COLLECTION, state.editingRechnungId), payload);
-    }else{
-      payload.nummer = await naechsteRechnungsnummer();
-      payload.datum = toISO(new Date());
-      payload.status = "offen";
-      payload.erstelltAm = Date.now();
-      var newRef = await addDoc(collection(db, RECHNUNGEN_COLLECTION), payload);
-      var total = betrag * (1+payload.mwstSatz/100);
-      var ertragKonto = payload.typ==="akonto" ? "3092" : "3000";
-      await legeBuchung("Rechnung " + payload.nummer + (payload.kunde?(" – "+payload.kunde):""), "1100", ertragKonto, total, payload.nummer);
-    }
-    closeRechnungModal();
-    toast("Rechnung gespeichert.");
-  }catch(err){ console.error(err); toast("Speichern fehlgeschlagen."); }
-});
-
-/* ---- QR-Rechnung ---- */
-function berechneFaelligkeitsdatum(rechnung){
-  var basis = new Date(rechnung.datum || toISO(new Date()));
-  var tage = { "30":30, "60":60, "10-3":30, "30-2":30 }[rechnung.faelligkeitscode] || 30;
-  var d = new Date(basis); d.setDate(d.getDate()+tage);
-  return toISO(d);
-}
-function skontoHinweis(code){
-  if(code==="10-3") return "3% Skonto bei Zahlung innert 10 Tagen, sonst netto innert 30 Tagen.";
-  if(code==="30-2") return "2% Skonto bei Zahlung innert 30 Tagen.";
-  if(code==="60") return "Zahlbar innert 60 Tagen.";
-  return "Zahlbar innert 30 Tagen.";
-}
-function buildQrPayload(rechnung){
-  var s = state.buchhaltungSettings;
-  var iban = (s.iban||"").replace(/\s+/g,"").toUpperCase();
-  var total = (Number(rechnung.betrag)||0) * (1+(Number(rechnung.mwstSatz)||0)/100);
-  var ref = qrReferenzAusRechnungsnummer(rechnung.nummer);
-  var kunde = (rechnung.kunde||"").split(",")[0] || rechnung.kunde || "";
-  var lines = [
-    "SPC","0200","1", iban,
-    "K", s.firma||"", (s.strasse||""), ((s.plz||"")+" "+(s.ort||"")).trim(), "", "", "CH",
-    "","","","","","","",
-    total.toFixed(2), "CHF",
-    "K", kunde, "", "", "", "", "CH",
-    "QRR", ref,
-    "Rechnung " + (rechnung.nummer||"") + (rechnung.orderNumber ? (" / Auftrag " + rechnung.orderNumber) : ""),
-    "EPD"
-  ];
-  return lines.join("\r\n");
-}
-function openQrBillOverlay(rechnung){
-  var s = state.buchhaltungSettings;
-  if(!s.iban){ toast("Bitte zuerst in Stammdaten die IBAN hinterlegen."); return; }
-  var total = (Number(rechnung.betrag)||0) * (1+(Number(rechnung.mwstSatz)||0)/100);
-  var ref = qrReferenzAusRechnungsnummer(rechnung.nummer);
-  var refFormatted = formatReferenzAnzeige(ref);
-  var ibanFormatted = (s.iban||"").replace(/\s+/g,"").replace(/(.{4})/g,"$1 ").trim();
-  var faellig = berechneFaelligkeitsdatum(rechnung);
-  var sheet = $("#qr-bill-sheet");
-  sheet.innerHTML =
-    '<div class="qrb-receipt">' +
-      '<div class="qrb-title">Empfangsschein</div>' +
-      '<div class="qrb-label">Konto / Zahlbar an</div><div class="qrb-value">' + escapeHtml(ibanFormatted) + '\n' + escapeHtml(s.firma||"") + '\n' + escapeHtml(s.strasse||"") + '\n' + escapeHtml(((s.plz||"")+" "+(s.ort||"")).trim()) + '</div>' +
-      '<div class="qrb-label">Referenz</div><div class="qrb-value">' + escapeHtml(refFormatted) + '</div>' +
-      '<div class="qrb-label">Zahlbar durch</div><div class="qrb-value">' + escapeHtml(rechnung.kunde||"") + '</div>' +
-      '<div class="qrb-amount-row"><div><div class="qrb-label">Währung</div><div class="qrb-value">CHF</div></div><div><div class="qrb-label">Betrag</div><div class="qrb-value">' + formatCHF(total) + '</div></div></div>' +
-      '<div class="qrb-label" style="margin-top:8mm;">Annahmestelle</div>' +
-    '</div>' +
-    '<div class="qrb-payment">' +
-      '<div class="qrb-payment-left">' +
-        '<div class="qrb-title">Zahlteil</div>' +
-        '<div class="qrb-qr-wrap" id="qrb-qrcode"><div class="qrb-cross"></div></div>' +
-        '<div class="qrb-amount-row"><div><div class="qrb-label">Währung</div><div class="qrb-value">CHF</div></div><div><div class="qrb-label">Betrag</div><div class="qrb-value">' + formatCHF(total) + '</div></div></div>' +
-      '</div>' +
-      '<div class="qrb-payment-right">' +
-        '<div class="qrb-label">Konto / Zahlbar an</div><div class="qrb-value">' + escapeHtml(ibanFormatted) + '\n' + escapeHtml(s.firma||"") + '\n' + escapeHtml(s.strasse||"") + '\n' + escapeHtml(((s.plz||"")+" "+(s.ort||"")).trim()) + '</div>' +
-        '<div class="qrb-label">Referenz</div><div class="qrb-value">' + escapeHtml(refFormatted) + '</div>' +
-        '<div class="qrb-label">Zusätzliche Informationen</div><div class="qrb-value">Rechnung ' + escapeHtml(rechnung.nummer||"") + ' · Fällig bis ' + escapeHtml(faellig) + '\n' + escapeHtml(skontoHinweis(rechnung.faelligkeitscode)) + '</div>' +
-        '<div class="qrb-label">Zahlbar durch</div><div class="qrb-value">' + escapeHtml(rechnung.kunde||"") + '</div>' +
-      '</div>' +
-    '</div>';
-  var qrEl = $("#qrb-qrcode");
-  try{
-    var payload = buildQrPayload(rechnung);
-    new QRCode(qrEl, { text: unescape(encodeURIComponent(payload)), width: 174, height: 174, colorDark:'#000000', colorLight:'#ffffff', correctLevel: QRCode.CorrectLevel.M });
-  }catch(e){ console.error("QR-Code konnte nicht erzeugt werden", e); }
-  $("#qr-bill-overlay").style.display = "block";
-}
-$("#qr-bill-close-btn").addEventListener("click", ()=>{ $("#qr-bill-overlay").style.display = "none"; });
-$("#qr-bill-print-btn").addEventListener("click", ()=> window.print());
-
-/* ---- Kreditorenrechnung-Modal ---- */
-var kreditorBackdrop = $("#kreditor-modal-backdrop");
-function vorschlagKontoFuerKategorie(kategorie){
-  var map = { "Profile":"4021", "Beschläge":"4041", "Peterhans":"4000", "Sonstiges":"4000" };
-  return map[kategorie] || "";
-}
-function populateKreditorKontoSelect(){
-  var sel = $("#kreditor-konto");
-  var aufwandKonten = state.konten.filter(k=>k.klasse==="4" || k.klasse==="6").sort((a,b)=>(a.nummer||"").localeCompare(b.nummer||"", undefined, {numeric:true}));
-  sel.innerHTML = aufwandKonten.map(k=>'<option value="' + escapeHtml(k.nummer) + '">' + escapeHtml(k.nummer) + ' – ' + escapeHtml(k.bezeichnung) + '</option>').join("");
-}
-function openKreditorModal(k){
-  state.editingKreditorId = k ? k.id : null;
-  state.kreditorBelegDataUrl = k ? (k.belegDataUrl||null) : null;
-  state.kreditorBelegName = k ? (k.belegName||"") : "";
-  state.kreditorOrderId = k ? (k.orderId||null) : null;
-  $("#kreditor-modal-title").textContent = k ? "Kreditorenrechnung bearbeiten" : "Neue Kreditorenrechnung";
-  populateKreditorKontoSelect();
-  $("#kreditor-lieferant").value = k ? (k.lieferant||"") : "";
-  $("#kreditor-nummer").value = k ? (k.rechnungsnummer||"") : "";
-  var kOrder = state.orders.find(o=>o.id===state.kreditorOrderId);
-  $("#kreditor-order-search").value = kOrder ? (kOrder.orderNumber + " – " + orderDisplayNameSafe(kOrder)) : (k ? (k.orderNumber||"") : "");
-  $("#kreditor-order-list").innerHTML = state.orders.slice().sort((a,b)=>(a.orderNumber||"").localeCompare(b.orderNumber||"", undefined, {numeric:true})).map(o=>'<option value="' + escapeHtml(o.orderNumber) + ' – ' + escapeHtml(orderDisplayNameSafe(o)) + '">').join("");
-  $("#kreditor-order-info").textContent = kOrder ? ("Kunde: " + (kOrder.customer||"–")) : "";
-  $("#kreditor-kategorie").value = k ? (k.kategorie||"") : "";
-  $("#kreditor-konto").value = k ? (k.konto||"") : (vorschlagKontoFuerKategorie("")||"");
-  $("#kreditor-betrag").value = k ? k.betrag : "";
-  $("#kreditor-mwst").value = k ? (k.mwstSatz!=null?k.mwstSatz:8.1) : 8.1;
-  $("#kreditor-iban").value = k ? (k.iban||"") : "";
-  $("#kreditor-faellig").value = k ? (k.faelligkeitsdatum||"") : "";
-  $("#kreditor-beleg").value = "";
-  $("#kreditor-beleg-info").textContent = (k && k.belegName) ? ("Hinterlegter Beleg: " + k.belegName) : "Beim Hochladen wird automatisch versucht, Lieferant, Rechnungsnr., Betrag, MWST-Satz und Fälligkeitsdatum per Texterkennung auszulesen (kostenlose Browser-Texterkennung — bitte erkannte Werte immer prüfen).";
-  var schwelleTotal = Number(state.buchhaltungSettings.freigabeSchwelle)||0;
-  var ueberSchwelle = k && (Number(k.betrag)||0)*(1+(Number(k.mwstSatz)||0)/100) >= schwelleTotal;
-  $("#kreditor-delete-btn").style.display = k ? "inline-block" : "none";
-  $("#kreditor-freigeben-btn").style.display = (k && k.status==="offen" && (!ueberSchwelle || state.isAdmin)) ? "inline-block" : "none";
-  $("#kreditor-bezahlt-btn").style.display = (k && k.status==="freigegeben") ? "inline-block" : "none";
-  updateKreditorTotalPreview();
-  kreditorBackdrop.classList.add("open");
-  setTimeout(()=>$("#kreditor-lieferant").focus(),30);
-}
-function closeKreditorModal(){ kreditorBackdrop.classList.remove("open"); state.editingKreditorId = null; state.kreditorOrderId = null; }
-function updateKreditorTotalPreview(){
-  var betrag = Number($("#kreditor-betrag").value)||0;
-  var satz = Number($("#kreditor-mwst").value)||0;
-  var total = betrag*(1+satz/100);
-  $("#kreditor-total-preview").textContent = "Total inkl. Vorsteuer: CHF " + formatCHF(total);
-}
-$("#kreditor-betrag").addEventListener("input", updateKreditorTotalPreview);
-$("#kreditor-mwst").addEventListener("change", updateKreditorTotalPreview);
-$("#kreditor-kategorie").addEventListener("change", e=>{
-  var vorschlag = vorschlagKontoFuerKategorie(e.target.value);
-  if(vorschlag) $("#kreditor-konto").value = vorschlag;
-});
-$("#kreditor-order-search").addEventListener("input", e=>{
-  var val = e.target.value;
-  var num = val.split(" – ")[0].trim();
-  var order = state.orders.find(o=>o.orderNumber===num);
-  state.kreditorOrderId = order ? order.id : null;
-  $("#kreditor-order-info").textContent = order ? ("Kunde: " + (order.customer||"–")) : "";
-});
-$("#kreditor-beleg").addEventListener("change", e=>{
-  var file = e.target.files && e.target.files[0];
-  if(!file) return;
-  if(file.size > 730000){ toast("Datei zu gross (max. ca. 700 KB) — bitte kleiner scannen/komprimieren."); e.target.value=""; return; }
-  var reader = new FileReader();
-  reader.onload = function(){
-    state.kreditorBelegDataUrl = reader.result;
-    state.kreditorBelegName = file.name;
-    $("#kreditor-beleg-info").textContent = "Beleg bereit zum Speichern: " + file.name;
-  };
-  reader.readAsDataURL(file);
-  ocrKreditorBeleg(file);
-});
-
-/* ---- Texterkennung (OCR) für hochgeladene Kreditoren-Belege ---- */
-// Nutzt die kostenlos im Browser laufenden Bibliotheken pdf.js (PDF -> Bild) und Tesseract.js
-// (Bild -> Text). Läuft vollständig lokal im Browser, keine Cloud-/API-Kosten. Die Erkennung ist
-// eine Heuristik auf dem erkannten Fliesstext — bei unüblichen Rechnungslayouts kann sie daneben
-// liegen, darum werden nur LEERE Felder automatisch befüllt und der Erfolg wird klar angezeigt.
+/* PDF.js-Worker (für den Laufblatt-Import) */
 function ensurePdfWorker(){
   if(window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions && !window.pdfjsLib.GlobalWorkerOptions.workerSrc){
     window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
   }
 }
-async function renderPdfFirstPageToCanvas(file){
-  ensurePdfWorker();
-  var buf = await file.arrayBuffer();
-  var pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
-  var page = await pdf.getPage(1);
-  var viewport = page.getViewport({ scale: 2.2 });
-  var canvas = document.createElement("canvas");
-  canvas.width = viewport.width; canvas.height = viewport.height;
-  await page.render({ canvasContext: canvas.getContext("2d"), viewport: viewport }).promise;
-  return canvas;
-}
-async function extractTextFromBeleg(file){
-  var isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
-  var ocrQuelle = isPdf ? await renderPdfFirstPageToCanvas(file) : file;
-  var result = await window.Tesseract.recognize(ocrQuelle, "deu");
-  return result.data.text || "";
-}
-function toISOFromSwissDate(s){
-  var m = /(\d{1,2})[.\/](\d{1,2})[.\/](\d{2,4})/.exec(s||"");
-  if(!m) return "";
-  var day = Number(m[1]), mon = Number(m[2]), yr = Number(m[3]);
-  if(yr < 100) yr += 2000;
-  if(mon<1||mon>12||day<1||day>31) return "";
-  return yr + "-" + String(mon).padStart(2,"0") + "-" + String(day).padStart(2,"0");
-}
-// Durchsucht den per OCR erkannten Fliesstext heuristisch nach den gängigen Rechnungsangaben.
-// Bewusst breit gehalten (viele Synonyme, tolerant gegenüber OCR-Fehlern wie fehlenden
-// Leerzeichen/Bindestrichen) — eine Garantie für jedes Lieferanten-Layout gibt es dabei nie,
-// da hier nach Textmustern gesucht wird, nicht wirklich "verstanden" wird.
-var AMOUNT_RE_SRC = "(?:CHF|Fr\\.?|sFr\\.?)?\\s*([\\d'’]{1,3}(?:[\\d'’]{0,9})?[.,]\\d{2})";
-function parseBelegText(text){
-  var norm = (text||"").replace(/\r/g, "");
-  var result = {};
-
-  // --- Rechnungsnummer: viele gängige Bezeichnungen, auch über Zeilenumbrüche hinweg ---
-  var mNr = /(?:Rechnungs?[\s\-]?(?:Nr|Nummer)|Rechnungs?Nr|Beleg[\s\-]?(?:Nr|Nummer)|Dokument[\s\-]?(?:Nr|Nummer)|Faktura[\s\-]?(?:Nr|Nummer)|Referenz[\s\-]?(?:Nr|Nummer)?|Invoice[\s\-]?(?:No|Number|#)|Order[\s\-]?No)\.?\s*[:#]?\s*[\r\n]{0,2}\s*([A-Za-z]{0,3}[\s\-]?\d[\d\-\/\.]{2,18})/i.exec(norm);
-  if(mNr) result.rechnungsnummer = mNr[1].trim().replace(/\s+/g," ");
-
-  // --- Fälligkeitsdatum ---
-  var mDate = /(?:zahlbar\s*bis|zahlungsziel|zahlungsfrist|fällig(?:keit)?(?:sdatum)?|valuta|due\s*date|payment\s*date)\D{0,20}(\d{1,2}[.\/]\d{1,2}[.\/]\d{2,4})/i.exec(norm);
-  if(mDate) result.faelligkeitsdatum = toISOFromSwissDate(mDate[1]);
-
-  // --- MWST-Satz: alle Prozentwerte im Text einsammeln und den nächstliegenden bekannten
-  // Schweizer Satz nehmen (toleriert OCR-Ungenauigkeiten wie "8.1 %" vs "81%") ---
-  var bekannteSaetze = [8.1, 2.6, 3.8, 7.7, 2.5, 7.6];
-  var mwstMatches = norm.match(/\d{1,2}[.,]?\d?\s*%/g) || [];
-  for(var pi=0; pi<mwstMatches.length; pi++){
-    var val = parseSwissNumber(mwstMatches[pi].replace("%",""));
-    var naechster = bekannteSaetze.reduce((best,s)=> (Math.abs(s-val)<Math.abs(best-val)?s:best), bekannteSaetze[0]);
-    if(Math.abs(naechster-val) <= 0.25){
-      result.mwstSatz = (naechster===7.7||naechster===2.5||naechster===7.6) ? 8.1 : naechster; // alte Sätze -> heutiger nächstliegender Code
-      break;
-    }
-  }
-
-  // --- Betrag: zuerst gezielt nach Netto-/Zwischensumme suchen, sonst nach Total/Endbetrag,
-  // sonst als letzten Ausweg den grössten CHF-Betrag im ganzen Text nehmen (meist der Total) ---
-  var mNetto = new RegExp("(?:Netto(?:betrag)?|Zwischensumme|Subtotal|Warenwert|exkl\\.?\\s*MWST|ohne\\s*MWST)\\D{0,12}" + AMOUNT_RE_SRC, "i").exec(norm);
-  if(mNetto){
-    result.betrag = parseSwissNumber(mNetto[1]);
-  }else{
-    var mTotal = new RegExp("(?:Total(?:betrag)?|End(?:summe|betrag)|Zu\\s*(?:bezahlen|zahlen)|Zahlbetrag|Rechnungs(?:betrag|summe)|Gesamt(?:betrag|summe)|Summe)\\D{0,12}" + AMOUNT_RE_SRC, "i").exec(norm);
-    var brutto = mTotal ? parseSwissNumber(mTotal[1]) : null;
-    if(brutto == null || !isFinite(brutto)){
-      // Fallback: grösster Betrag im ganzen Text (Annahme: der Rechnungstotalbetrag ist meist
-      // die grösste Zahl auf der Rechnung, grösser als alle Positionsbeträge).
-      var alle = norm.match(new RegExp(AMOUNT_RE_SRC, "gi")) || [];
-      var werte = alle.map(a=>{ var m=new RegExp(AMOUNT_RE_SRC,"i").exec(a); return m?parseSwissNumber(m[1]):NaN; }).filter(v=>isFinite(v) && v>0);
-      if(werte.length) brutto = Math.max.apply(null, werte);
-    }
-    if(brutto != null && isFinite(brutto)){
-      if(result.mwstSatz != null && result.mwstSatz > 0) result.betrag = Math.round((brutto/(1+result.mwstSatz/100))*100)/100;
-      else result.betragBrutto = brutto;
-    }
-  }
-
-  // --- Lieferant: erste plausible Zeile oben im Dokument, Firmenzusätze/URLs bereinigt ---
-  var lines = norm.split("\n").map(l=>l.trim()).filter(Boolean);
-  for(var i=0;i<Math.min(lines.length,8);i++){
-    var l = lines[i].replace(/^[®©™•\-\*\s]+/,"").replace(/\s+(https?:\/\/|www\.)\S+$/i,"").trim();
-    if(l.length>=3 && l.length<=60 && /[A-Za-zÀ-ÿ]/.test(l) && !/rechnung|invoice|datum|seite\s*\d|page\s*\d|^chf\b/i.test(l)){
-      result.lieferant = l;
-      break;
-    }
-  }
-  return result;
-}
-async function ocrKreditorBeleg(file){
-  var infoEl = $("#kreditor-beleg-info");
-  if(!window.Tesseract){ infoEl.textContent = "Beleg bereit zum Speichern: " + file.name + " — Texterkennung konnte nicht geladen werden, bitte Felder manuell ausfüllen."; return; }
-  infoEl.textContent = "Texterkennung läuft… (" + file.name + ")";
-  try{
-    var text = await extractTextFromBeleg(file);
-    if(!text || text.trim().length < 8){
-      infoEl.textContent = "Beleg bereit zum Speichern: " + file.name + " — Texterkennung lieferte keinen brauchbaren Text, bitte Felder manuell ausfüllen.";
-      return;
-    }
-    var found = parseBelegText(text);
-    var gefuellt = [];
-    if(found.lieferant && !$("#kreditor-lieferant").value.trim()){ $("#kreditor-lieferant").value = found.lieferant; gefuellt.push("Lieferant"); }
-    if(found.rechnungsnummer && !$("#kreditor-nummer").value.trim()){ $("#kreditor-nummer").value = found.rechnungsnummer; gefuellt.push("Rechnungsnr."); }
-    if(found.mwstSatz != null){ $("#kreditor-mwst").value = found.mwstSatz; gefuellt.push("MWST-Satz"); }
-    if(found.betrag && !$("#kreditor-betrag").value){ $("#kreditor-betrag").value = found.betrag; gefuellt.push("Betrag (netto, berechnet)"); }
-    if(found.faelligkeitsdatum && !$("#kreditor-faellig").value){ $("#kreditor-faellig").value = found.faelligkeitsdatum; gefuellt.push("Fälligkeitsdatum"); }
-    updateKreditorTotalPreview();
-    var hinweis = "";
-    if(gefuellt.length) hinweis = '<br><span style="color:var(--accent);">Automatisch erkannt (bitte prüfen): ' + gefuellt.join(", ") + '</span>';
-    else if(found.betragBrutto) hinweis = '<br><span style="color:var(--text-muted);">Bruttobetrag CHF ' + formatCHF(found.betragBrutto) + ' erkannt, aber MWST-Satz nicht eindeutig — Netto-Betrag bitte manuell eintragen.</span>';
-    else hinweis = '<br><span style="color:var(--text-muted);">Texterkennung lief, aber es konnten keine Felder sicher erkannt werden — bitte manuell ausfüllen.</span>';
-    infoEl.innerHTML = "Beleg bereit zum Speichern: " + escapeHtml(file.name) + hinweis;
-  }catch(err){
-    console.error(err);
-    infoEl.textContent = "Beleg bereit zum Speichern: " + file.name + " — Texterkennung fehlgeschlagen, bitte Felder manuell ausfüllen.";
-  }
-}
-$("#bh-kreditor-add-btn").addEventListener("click", ()=>openKreditorModal(null));
-$("#kreditor-cancel-btn").addEventListener("click", closeKreditorModal);
-kreditorBackdrop.addEventListener("click", e=>{ if(e.target===kreditorBackdrop) closeKreditorModal(); });
-$("#bh-kreditoren-tbody").addEventListener("click", e=>{
-  var btn = e.target.closest("[data-edit-kreditor]"); if(!btn) return;
-  var k = state.lieferantenrechnungen.find(x=>x.id===btn.dataset.editKreditor);
-  if(k) openKreditorModal(k);
-});
-$("#kreditor-delete-btn").addEventListener("click", async ()=>{
-  if(!state.editingKreditorId) return;
-  if(!confirm("Diese Kreditorenrechnung wirklich löschen?")) return;
-  try{ await deleteDoc(doc(db, LIEFERANTENRECHNUNGEN_COLLECTION, state.editingKreditorId)); closeKreditorModal(); toast("Gelöscht."); }
-  catch(err){ console.error(err); toast("Löschen fehlgeschlagen."); }
-});
-$("#kreditor-freigeben-btn").addEventListener("click", async ()=>{
-  if(!state.editingKreditorId) return;
-  try{
-    await updateDoc(doc(db, LIEFERANTENRECHNUNGEN_COLLECTION, state.editingKreditorId), { status: "freigegeben", freigegebenAm: Date.now(), freigegebenVon: state.currentName });
-    closeKreditorModal();
-    toast("Freigegeben.");
-  }catch(err){ console.error(err); toast("Fehlgeschlagen."); }
-});
-$("#kreditor-bezahlt-btn").addEventListener("click", async ()=>{
-  if(!state.editingKreditorId) return;
-  var k = state.lieferantenrechnungen.find(x=>x.id===state.editingKreditorId);
-  try{
-    await updateDoc(doc(db, LIEFERANTENRECHNUNGEN_COLLECTION, state.editingKreditorId), { status: "bezahlt", bezahltAm: Date.now() });
-    if(k){
-      var total = (Number(k.betrag)||0)*(1+(Number(k.mwstSatz)||0)/100);
-      await legeBuchung("Zahlung Kreditorenrechnung " + k.lieferant, "2000", "1020", total, k.rechnungsnummer);
-    }
-    closeKreditorModal();
-    toast("Als bezahlt markiert.");
-  }catch(err){ console.error(err); toast("Fehlgeschlagen."); }
-});
-$("#kreditor-form").addEventListener("submit", async e=>{
-  e.preventDefault();
-  var lieferant = $("#kreditor-lieferant").value.trim();
-  var betrag = Number($("#kreditor-betrag").value);
-  if(!lieferant || !betrag || betrag<=0) return;
-  var kontoNr = $("#kreditor-konto").value;
-  var kontoObj = state.konten.find(k=>k.nummer===kontoNr);
-  var mwstSatz = Number($("#kreditor-mwst").value)||0;
-  var total = betrag*(1+mwstSatz/100);
-  var schwelle = Number(state.buchhaltungSettings.freigabeSchwelle)||0;
-  var kOrder = state.orders.find(o=>o.id===state.kreditorOrderId);
-  var payload = {
-    lieferant: lieferant,
-    rechnungsnummer: $("#kreditor-nummer").value.trim(),
-    orderId: state.kreditorOrderId || null,
-    orderNumber: kOrder ? kOrder.orderNumber : "",
-    kategorie: $("#kreditor-kategorie").value,
-    konto: kontoNr,
-    kontoBezeichnung: kontoObj ? kontoObj.bezeichnung : "",
-    betrag: betrag,
-    mwstSatz: mwstSatz,
-    iban: $("#kreditor-iban").value.replace(/\s+/g,"").toUpperCase(),
-    faelligkeitsdatum: $("#kreditor-faellig").value,
-    belegDataUrl: state.kreditorBelegDataUrl || null,
-    belegName: state.kreditorBelegName || ""
-  };
-  try{
-    if(state.editingKreditorId){
-      await updateDoc(doc(db, LIEFERANTENRECHNUNGEN_COLLECTION, state.editingKreditorId), payload);
-    }else{
-      payload.status = total < schwelle ? "freigegeben" : "offen";
-      payload.erfasstAm = Date.now();
-      payload.erfasstVon = state.currentName;
-      await addDoc(collection(db, LIEFERANTENRECHNUNGEN_COLLECTION), payload);
-      await legeBuchung("Kreditorenrechnung " + lieferant, kontoNr, "2000", total, payload.rechnungsnummer);
-    }
-    closeKreditorModal();
-    toast("Kreditorenrechnung gespeichert.");
-  }catch(err){ console.error(err); toast("Speichern fehlgeschlagen."); }
-});
-
-/* ---- Zahlungslauf (pain.001) ---- */
-function downloadTextFile(filename, content, mime){
-  var blob = new Blob([content], { type: mime || "text/xml;charset=utf-8" });
-  var url = URL.createObjectURL(blob);
-  var a = document.createElement("a");
-  a.href = url; a.download = filename;
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  setTimeout(()=>URL.revokeObjectURL(url), 2000);
-}
-function xmlEscape(s){ return String(s||"").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;" }[c])); }
-function buildPain001(zahlbareRechnungen, msgId){
-  var s = state.buchhaltungSettings;
-  var iban = (s.iban||"").replace(/\s+/g,"").toUpperCase();
-  var now = new Date().toISOString();
-  var total = zahlbareRechnungen.reduce((sum,r)=>sum+((Number(r.betrag)||0)*(1+(Number(r.mwstSatz)||0)/100)), 0);
-  var reqdExctnDt = toISO(new Date());
-  var txns = zahlbareRechnungen.map(function(r, i){
-    var betrag = ((Number(r.betrag)||0)*(1+(Number(r.mwstSatz)||0)/100)).toFixed(2);
-    return '' +
-      '<CdtTrfTxInf>' +
-        '<PmtId><EndToEndId>' + xmlEscape(r.rechnungsnummer || ("ZL"+i)) + '</EndToEndId></PmtId>' +
-        '<Amt><InstdAmt Ccy="CHF">' + betrag + '</InstdAmt></Amt>' +
-        '<Cdtr><Nm>' + xmlEscape(r.lieferant) + '</Nm></Cdtr>' +
-        '<CdtrAcct><Id><IBAN>' + xmlEscape((r.iban||"").replace(/\s+/g,"").toUpperCase()) + '</IBAN></Id></CdtrAcct>' +
-        '<RmtInf><Ustrd>' + xmlEscape(r.rechnungsnummer || r.lieferant) + '</Ustrd></RmtInf>' +
-      '</CdtTrfTxInf>';
-  }).join("");
-  return '<?xml version="1.0" encoding="UTF-8"?>' +
-    '<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.001.001.03" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
-      '<CstmrCdtTrfInitn>' +
-        '<GrpHdr>' +
-          '<MsgId>' + xmlEscape(msgId) + '</MsgId>' +
-          '<CreDtTm>' + now + '</CreDtTm>' +
-          '<NbOfTxs>' + zahlbareRechnungen.length + '</NbOfTxs>' +
-          '<CtrlSum>' + total.toFixed(2) + '</CtrlSum>' +
-          '<InitgPty><Nm>' + xmlEscape(s.firma) + '</Nm></InitgPty>' +
-        '</GrpHdr>' +
-        '<PmtInf>' +
-          '<PmtInfId>' + xmlEscape(msgId) + '</PmtInfId>' +
-          '<PmtMtd>TRF</PmtMtd>' +
-          '<NbOfTxs>' + zahlbareRechnungen.length + '</NbOfTxs>' +
-          '<CtrlSum>' + total.toFixed(2) + '</CtrlSum>' +
-          '<ReqdExctnDt>' + reqdExctnDt + '</ReqdExctnDt>' +
-          '<Dbtr><Nm>' + xmlEscape(s.firma) + '</Nm></Dbtr>' +
-          '<DbtrAcct><Id><IBAN>' + xmlEscape(iban) + '</IBAN></Id></DbtrAcct>' +
-          '<DbtrAgt><FinInstnId><Othr><Id>NOTPROVIDED</Id></Othr></FinInstnId></DbtrAgt>' +
-          '<ChrgBr>SLEV</ChrgBr>' +
-          txns +
-        '</PmtInf>' +
-      '</CstmrCdtTrfInitn>' +
-    '</Document>';
-}
-$("#bh-zahlungslauf-btn").addEventListener("click", async ()=>{
-  var kandidaten = state.lieferantenrechnungen.filter(r=>r.status==="freigegeben" && r.iban);
-  if(kandidaten.length===0){ toast("Keine freigegebenen Kreditorenrechnungen mit hinterlegter IBAN gefunden."); return; }
-  if(!state.buchhaltungSettings.iban){ toast("Bitte zuerst in Stammdaten die eigene IBAN hinterlegen."); return; }
-  if(!confirm(kandidaten.length + " freigegebene Rechnung(en) in den Zahlungslauf aufnehmen?")) return;
-  var msgId = "ZL" + Date.now();
-  var xml = buildPain001(kandidaten, msgId);
-  var total = kandidaten.reduce((s,r)=>s+((Number(r.betrag)||0)*(1+(Number(r.mwstSatz)||0)/100)), 0);
-  try{
-    await addDoc(collection(db, ZAHLUNGSLAEUFE_COLLECTION), {
-      datum: toISO(new Date()), anzahl: kandidaten.length, total: total, xml: xml,
-      rechnungIds: kandidaten.map(r=>r.id), erstelltAm: Date.now(), erstelltVon: state.currentName
-    });
-    downloadTextFile(msgId + ".xml", xml);
-    toast("Zahlungslauf erstellt und pain.001-Datei heruntergeladen.");
-  }catch(err){ console.error(err); toast("Zahlungslauf fehlgeschlagen."); }
-});
-$("#bh-zahlungslauf-tbody").addEventListener("click", e=>{
-  var btn = e.target.closest("[data-dl-zahlungslauf]"); if(!btn) return;
-  var z = state.zahlungslaeufe.find(x=>x.id===btn.dataset.dlZahlungslauf);
-  if(z && z.xml) downloadTextFile("zahlungslauf_" + z.datum + ".xml", z.xml);
-});
-
-/* ---- Bankabgleich (camt.053) ---- */
-$("#bh-camt-upload").addEventListener("change", async e=>{
-  var file = e.target.files && e.target.files[0];
-  if(!file) return;
-  var resultEl = $("#bh-camt-result");
-  resultEl.innerHTML = "Verarbeite…";
-  try{
-    var text = await file.text();
-    var xml = new DOMParser().parseFromString(text, "application/xml");
-    if(xml.querySelector("parsererror")){ resultEl.innerHTML = '<div style="color:var(--danger);">Datei konnte nicht gelesen werden — ist es ein gültiges camt.053-XML?</div>'; return; }
-    // camt.053: jede Gutschrift steckt in einem <Ntry>-Element mit Betrag (<Amt>) und oft der
-    // Zahlungsreferenz irgendwo in <RmtInf>/<Strd>/<CdtrRefInf>/<Ref> bzw. als unstrukturierter Text.
-    var entries = Array.from(xml.getElementsByTagName("Ntry"));
-    var matched = [], unmatched = [];
-    for(var i=0;i<entries.length;i++){
-      var entry = entries[i];
-      var cdDr = (entry.getElementsByTagName("CdtDbtInd")[0]||{}).textContent;
-      if(cdDr !== "CRDT") continue; // nur Gutschriften (Zahlungseingänge) interessieren uns
-      var amtEl = entry.getElementsByTagName("Amt")[0];
-      var betrag = amtEl ? Number(amtEl.textContent) : null;
-      var refEls = entry.getElementsByTagName("Ref");
-      var refText = "";
-      for(var j=0;j<refEls.length;j++){ if(refEls[j].textContent && refEls[j].textContent.replace(/\D/g,"").length>=20){ refText = refEls[j].textContent; break; } }
-      if(!refText){
-        // Fallback: ganzen Entry-Text nach einer 27-stelligen Ziffernfolge durchsuchen.
-        var m = (entry.textContent||"").match(/\d[\d\s]{25,}\d/);
-        if(m) refText = m[0];
-      }
-      var refDigits = refText.replace(/\D/g,"");
-      var rechnung = state.rechnungen.find(r=>{
-        if(r.status==="bezahlt") return false;
-        var ref = qrReferenzAusRechnungsnummer(r.nummer);
-        return refDigits.indexOf(ref) !== -1 || ref.indexOf(refDigits) !== -1;
-      });
-      if(rechnung){ matched.push({ rechnung: rechnung, betrag: betrag }); }
-      else{ unmatched.push({ betrag: betrag, ref: refText || "(keine Referenz gefunden)" }); }
-    }
-    for(var k=0;k<matched.length;k++){
-      var r = matched[k].rechnung;
-      await updateDoc(doc(db, RECHNUNGEN_COLLECTION, r.id), { status: "bezahlt", bezahltAm: Date.now() });
-      var total = (Number(r.betrag)||0)*(1+(Number(r.mwstSatz)||0)/100);
-      await legeBuchung("Zahlungseingang (Bankabgleich) Rechnung " + r.nummer, "1020", "1100", total, r.nummer);
-    }
-    resultEl.innerHTML =
-      '<div style="color:var(--text);">' + matched.length + ' Zahlung(en) automatisch zugeordnet und als bezahlt markiert.</div>' +
-      (unmatched.length ? ('<div style="margin-top:6px;color:var(--text-muted);">' + unmatched.length + ' Eingang/Eingänge ohne Zuordnung (Referenz nicht gefunden): ' + unmatched.map(u=>'CHF '+formatCHF(u.betrag)).join(", ") + ' — bitte manuell prüfen.</div>') : "");
-    e.target.value = "";
-  }catch(err){
-    console.error(err);
-    resultEl.innerHTML = '<div style="color:var(--danger);">Verarbeitung fehlgeschlagen: ' + escapeHtml(err.message||"") + '</div>';
-  }
-});
-
-/* ---------- Nachkalkulation / Auftragskosten ---------- */
-// Pro Auftrag: Stunden Plan/Ist je Kostenart, Material + Kreditorenrechnungen, Fakturierung und
-// Nachkalkulation (Selbstkosten mit Zuschlägen, Ergebnis, Marge). Alles aus bestehenden Daten.
-function akFmtH(h){ return (Number(h)||0).toFixed(2); }
-function akSigned(n, fmt){ var v = Number(n)||0; return (v>0.005?"+":"") + fmt(v); }
-function akOverClass(diff){ return diff > 0.005 ? "ak-over" : (diff < -0.005 ? "ak-under" : ""); } // mehr Aufwand als Plan = rot
-function akResultClass(v){ return v > 0.005 ? "ak-under" : (v < -0.005 ? "ak-over" : ""); }       // positives Ergebnis = grün
-
-// Alle gestempelten Zeiten in einem Durchgang pro Auftrag summieren (Kommen/Gehen-Paare je Mitarbeiter).
-function computeIstProAuftrag(){
-  var map = {}, byUid = {};
-  (state.allTime||[]).forEach(function(t){ (byUid[t.uid] = byUid[t.uid] || []).push(t); });
-  Object.keys(byUid).forEach(function(uid){
-    var entries = byUid[uid].slice().sort(function(a,b){ return a.timestamp - b.timestamp; });
-    var open = null;
-    entries.forEach(function(e){
-      if(e.type === "kommen"){ open = e; }
-      else if(e.type === "gehen"){
-        if(open && open.orderId){
-          var ms = e.timestamp - open.timestamp;
-          if(ms > 0){
-            var r = map[open.orderId] = map[open.orderId] || { totalMs: 0, byKa: {}, byUid: {} };
-            var key = (open.kostenartIdx != null) ? open.kostenartIdx : "none";
-            r.byKa[key] = (r.byKa[key]||0) + ms; r.totalMs += ms; r.byUid[uid] = (r.byUid[uid]||0) + ms;
-          }
-        }
-        open = null;
-      }
-    });
-  });
-  return map;
-}
-// Alle Kennzahlen eines Auftrags (Arbeit, Material/Fremd, Fakturierung).
-function akFigures(order, istMap){
-  var ist = istMap[order.id] || { totalMs: 0, byKa: {}, byUid: {} };
-  var kas = Array.isArray(order.kostenarten) ? order.kostenarten : [];
-  var planH = 0, planChf = 0;
-  kas.forEach(function(k){ var h = parseFloat(k.stunden)||0; planH += h; planChf += h*(parseFloat(k.ansatz)||0); });
-  var avgAnsatz = planH > 0 ? planChf/planH : 0;
-  var rows = kas.map(function(k, idx){
-    var ph = parseFloat(k.stunden)||0, an = parseFloat(k.ansatz)||0, ih = (ist.byKa[idx]||0)/3600000;
-    return { name: k.bezeichnung||"", planH: ph, ansatz: an, planChf: ph*an, istH: ih, istChf: ih*an };
-  });
-  var ohneH = (ist.byKa["none"]||0)/3600000;
-  if(ohneH > 0) rows.push({ name: "Ohne Kostenart", planH: 0, ansatz: avgAnsatz, planChf: 0, istH: ohneH, istChf: ohneH*avgAnsatz, ohne: true });
-  var istH = 0, arbeitIst = 0;
-  rows.forEach(function(r){ istH += r.istH; arbeitIst += r.istChf; });
-  var artikel = (Array.isArray(order.artikelPositionen) ? order.artikelPositionen : []).map(function(a){
-    var menge = parseFloat(a.menge)||0, ek = parseFloat(a.einkaufspreis)||0;
-    return { bezeichnung: a.bezeichnung||"", menge: menge, ek: ek, betrag: menge*ek };
-  });
-  var artikelEk = artikel.reduce(function(s,a){ return s + a.betrag; }, 0);
-  var passt = function(r){ return r.orderId === order.id || (r.orderNumber && r.orderNumber === order.orderNumber); };
-  var kred = (state.lieferantenrechnungen||[]).filter(passt);
-  var kredNetto = kred.reduce(function(s,k){ return s + (Number(k.betrag)||0); }, 0);
-  var rech = (state.rechnungen||[]).filter(passt);
-  var fakt = rech.reduce(function(s,r){ return s + (Number(r.betrag)||0); }, 0);
-  var faktBezahlt = rech.filter(function(r){ return r.status==="bezahlt"; }).reduce(function(s,r){ return s + (Number(r.betrag)||0); }, 0);
-  var uids = Object.keys(ist.byUid).map(function(uid){ return { uid: uid, h: ist.byUid[uid]/3600000 }; }).sort(function(a,b){ return b.h - a.h; });
-  return {
-    rows: rows, planH: planH, planChf: planChf, istH: istH, arbeitIst: arbeitIst, uids: uids,
-    artikel: artikel, artikelEk: artikelEk, kred: kred, kredNetto: kredNetto,
-    matPlan: parseFloat(order.materialPlan)||0, matIst: artikelEk + kredNetto,
-    rech: rech, fakt: fakt, faktBezahlt: faktBezahlt, auftragswert: parseFloat(order.auftragswert)||0,
-    kostenIst: arbeitIst + artikelEk + kredNetto
-  };
-}
-function akNkDefaults(order){
-  var s = order.nachkalkulation || {};
-  return {
-    umsatz: s.umsatz != null ? s.umsatz : (parseFloat(order.auftragswert)||0),
-    zm: s.zm||0, za: s.za||0, gewinn: s.gewinn||0, definitiv: !!s.definitiv
-  };
-}
-function akNkCompute(fig, nk){
-  var zm = Number(nk.zm)||0, za = Number(nk.za)||0, g = Number(nk.gewinn)||0, umsatz = Number(nk.umsatz)||0;
-  var plan = { arbeit: fig.planChf, mat: fig.matPlan }, ist = { arbeit: fig.arbeitIst, mat: fig.matIst };
-  var calc = function(x){
-    var zuA = x.arbeit*za/100, zuM = x.mat*zm/100, sk = x.arbeit + x.mat + zuA + zuM;
-    return { arbeit: x.arbeit, mat: x.mat, zuA: zuA, zuM: zuM, sk: sk, ergebnis: umsatz - sk, marge: umsatz>0 ? (umsatz - sk)/umsatz*100 : 0, vk: sk*(1+g/100) };
-  };
-  return { plan: calc(plan), ist: calc(ist), umsatz: umsatz, zm: zm, za: za, g: g };
-}
-function akRowsHtml(cells){ return '<tr>' + cells.join("") + '</tr>'; }
-function akNkResultHtml(fig, nk){
-  var c = akNkCompute(fig, nk);
-  var chf = function(v){ return formatCHF(v); };
-  var line = function(label, p, i, opts){
-    opts = opts || {};
-    var d = i - p;
-    var cls = opts.result ? akResultClass(d) : akOverClass(d);
-    return '<tr' + (opts.total?' class="ak-total"':'') + '><td>' + label + '</td><td>' + (opts.fmt||chf)(p) + '</td><td>' + (opts.fmt||chf)(i) + '</td><td class="' + cls + '">' + akSigned(d, opts.fmt||chf) + '</td></tr>';
-  };
-  var html = '<div class="ak-scroll"><table class="ak-table" style="min-width:420px;"><thead><tr><th>Position (CHF)</th><th>Plan</th><th>Ist</th><th>Differenz</th></tr></thead><tbody>' +
-    line('Arbeit (Kostenarten)', c.plan.arbeit, c.ist.arbeit) +
-    line('Material &amp; Fremdleistungen', c.plan.mat, c.ist.mat) +
-    (c.za ? line('Zuschlag Arbeit ' + c.za + ' %', c.plan.zuA, c.ist.zuA) : '') +
-    (c.zm ? line('Zuschlag Material ' + c.zm + ' %', c.plan.zuM, c.ist.zuM) : '') +
-    line('Selbstkosten', c.plan.sk, c.ist.sk, { total: true }) +
-    '<tr><td>Umsatz</td><td>' + chf(c.umsatz) + '</td><td>' + chf(c.umsatz) + '</td><td></td></tr>' +
-    line('Ergebnis (Umsatz − Selbstkosten)', c.plan.ergebnis, c.ist.ergebnis, { total: true, result: true }) +
-    line('Marge in %', c.plan.marge, c.ist.marge, { result: true, fmt: function(v){ return (Number(v)||0).toFixed(1) + ' %'; } }) +
-    (c.g ? line('Kalkulierter Verkaufspreis bei ' + c.g + ' % Gewinn', c.plan.vk, c.ist.vk) : '') +
-    '</tbody></table></div>';
-  return html;
-}
-function akArbeitHtml(fig, noBar){
-  if(fig.rows.length === 0) return '<div class="ak-hint">Noch keine Kostenarten (Plan) erfasst und noch keine Stunden gebucht.</div>';
-  var body = fig.rows.map(function(r){
-    var dh = r.istH - r.planH, dc = r.istChf - r.planChf;
-    var over = r.planH > 0 ? r.istH > r.planH : r.istH > 0;
-    var pct = r.planH > 0 ? Math.min(100, r.istH/r.planH*100) : (r.istH > 0 ? 100 : 0);
-    return '<tr><td>' + escapeHtml(r.name) + '</td><td>' + akFmtH(r.planH) + '</td><td>' + akFmtH(r.istH) + '</td>' +
-      '<td class="' + (r.planH>0?akOverClass(dh):'') + '">' + akSigned(dh, akFmtH) + '</td>' +
-      (noBar ? '' : '<td><div class="ak-bar' + (over?' over':'') + '"><i style="width:' + pct.toFixed(0) + '%"></i></div></td>') +
-      '<td>' + formatCHF(r.ansatz) + '</td><td>' + formatCHF(r.planChf) + '</td><td>' + formatCHF(r.istChf) + '</td>' +
-      '<td class="' + akOverClass(dc) + '">' + akSigned(dc, formatCHF) + '</td></tr>';
-  }).join("");
-  var dH = fig.istH - fig.planH, dC = fig.arbeitIst - fig.planChf;
-  return '<div class="ak-scroll"><table class="ak-table ak-wide"><thead><tr><th>Kostenart</th><th>Std. Plan</th><th>Std. Ist</th><th>Diff. Std.</th>' + (noBar ? '' : '<th>Auslastung</th>') + '<th>Ansatz</th><th>Plan CHF</th><th>Ist CHF</th><th>Diff. CHF</th></tr></thead><tbody>' + body +
-    '<tr class="ak-total"><td>Total</td><td>' + akFmtH(fig.planH) + '</td><td>' + akFmtH(fig.istH) + '</td><td class="' + akOverClass(dH) + '">' + akSigned(dH, akFmtH) + '</td>' + (noBar ? '' : '<td></td>') + '<td></td><td>' + formatCHF(fig.planChf) + '</td><td>' + formatCHF(fig.arbeitIst) + '</td><td class="' + akOverClass(dC) + '">' + akSigned(dC, formatCHF) + '</td></tr>' +
-    '</tbody></table></div>';
-}
-function akMitarbeiterHtml(fig){
-  if(fig.uids.length === 0) return '<div class="ak-hint">Noch keine Stunden auf diesen Auftrag gestempelt.</div>';
-  var nameOf = function(uid){
-    var emp = state.staff.find(function(s){ return s.uid === uid; });
-    if(emp) return emp.name;
-    var p = (state.profiles||[]).find(function(x){ return x.uid === uid || x.id === uid; });
-    return (p && (p.name || p.displayName)) || "Unbekannt";
-  };
-  return '<div class="ak-scroll"><table class="ak-table" style="min-width:260px;"><thead><tr><th>Mitarbeiter</th><th>Std. gebucht</th></tr></thead><tbody>' +
-    fig.uids.map(function(u){ return '<tr><td>' + escapeHtml(nameOf(u.uid)) + '</td><td>' + akFmtH(u.h) + '</td></tr>'; }).join("") + '</tbody></table></div>';
-}
-function akMaterialHtml(fig){
-  var statusLbl = function(s){ return s==="bezahlt" ? "Bezahlt" : (s==="freigegeben" ? "Freigegeben" : "Offen"); };
-  var rows = '';
-  fig.artikel.forEach(function(a){
-    rows += '<tr><td>' + escapeHtml(a.bezeichnung) + ' <span style="color:var(--text-muted);font-weight:400;">(' + a.menge + ' × ' + formatCHF(a.ek) + ')</span></td><td>Lager</td><td>–</td><td>' + formatCHF(a.betrag) + '</td></tr>';
-  });
-  fig.kred.forEach(function(k){
-    rows += '<tr><td>' + escapeHtml(k.lieferant||"") + (k.rechnungsnummer ? ' <span style="color:var(--text-muted);font-weight:400;">(' + escapeHtml(k.rechnungsnummer) + ')</span>' : '') + '</td><td>Kreditor</td><td>' + statusLbl(k.status) + '</td><td>' + formatCHF(Number(k.betrag)||0) + '</td></tr>';
-  });
-  if(!rows) rows = '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);">Noch kein Material oder keine Kreditorenrechnung auf diesen Auftrag gebucht.</td></tr>';
-  var d = fig.matIst - fig.matPlan;
-  return '<div class="ak-scroll"><table class="ak-table" style="min-width:420px;"><thead><tr><th>Position</th><th>Quelle</th><th>Status</th><th>Betrag netto</th></tr></thead><tbody>' + rows +
-    '<tr class="ak-total"><td>Material &amp; Fremdleistungen Ist</td><td></td><td></td><td>' + formatCHF(fig.matIst) + '</td></tr>' +
-    '<tr><td>Plan (Material Plan im Auftrag)</td><td></td><td></td><td>' + formatCHF(fig.matPlan) + '</td></tr>' +
-    '<tr><td>Differenz</td><td></td><td></td><td class="' + akOverClass(d) + '">' + akSigned(d, formatCHF) + '</td></tr>' +
-    '</tbody></table></div>';
-}
-function akFakturaHtml(fig){
-  var rows = fig.rech.map(function(r){
-    return '<tr><td>' + escapeHtml(r.nummer||"") + '</td><td>' + (r.typ==="akonto"?"Akonto":"Schlussrechnung") + '</td><td>' + escapeHtml(r.datum||"") + '</td><td>' + (r.status==="bezahlt"?"Bezahlt":"Offen") + '</td><td>' + formatCHF(Number(r.betrag)||0) + '</td></tr>';
-  }).join("");
-  if(!rows) rows = '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">Noch keine Rechnung auf diesen Auftrag erstellt.</td></tr>';
-  return '<div class="ak-scroll"><table class="ak-table" style="min-width:440px;"><thead><tr><th>Rechnung</th><th>Typ</th><th>Datum</th><th>Status</th><th>Betrag netto</th></tr></thead><tbody>' + rows +
-    '<tr class="ak-total"><td>Fakturiert</td><td></td><td></td><td></td><td>' + formatCHF(fig.fakt) + '</td></tr>' +
-    '<tr><td>Noch nicht fakturiert (Auftragswert − fakturiert)</td><td></td><td></td><td></td><td>' + formatCHF(fig.auftragswert - fig.fakt) + '</td></tr>' +
-    '</tbody></table></div>';
-}
-
-function renderAuftragskostenPage(){
-  var active = document.activeElement;
-  if(active && active.closest && active.closest("#ak-detail-view") && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName)) return; // nicht beim Tippen neu aufbauen
-  var order = state.akOrderId ? state.orders.find(function(o){ return o.id === state.akOrderId; }) : null;
-  if(state.akOrderId && !order) state.akOrderId = null;
-  $("#ak-list-view").style.display = order ? "none" : "block";
-  $("#ak-detail-view").style.display = order ? "block" : "none";
-  if(order) renderAuftragskostenDetail(order); else renderAuftragskostenList();
-}
-function renderAuftragskostenList(){
-  document.querySelectorAll("#ak-list-view [data-ak-filter]").forEach(function(b){ b.classList.toggle("active", b.dataset.akFilter === state.akFilter); });
-  var search = ($("#ak-search").value||"").trim().toLowerCase();
-  var istMap = computeIstProAuftrag();
-  var rows = state.orders.filter(function(o){
-    if(state.akFilter === "offen" && o.completed) return false;
-    if(state.akFilter === "abgeschlossen" && !o.completed) return false;
-    if(search && !((o.orderNumber||"").toLowerCase().includes(search) || (o.customer||"").toLowerCase().includes(search) || (o.description||"").toLowerCase().includes(search))) return false;
-    return true;
-  }).sort(function(a,b){ return (b.orderNumber||"").localeCompare(a.orderNumber||"", undefined, {numeric:true}); });
-  var tbody = $("#ak-tbody");
-  if(rows.length === 0){ tbody.innerHTML = '<tr class="ov-empty-row"><td colspan="7">Keine Aufträge gefunden.</td></tr>'; return; }
-  tbody.innerHTML = rows.map(function(o){
-    var f = akFigures(o, istMap);
-    var ergebnis = f.auftragswert - f.kostenIst;
-    var ergCell = f.auftragswert > 0 ? ('<span class="' + akResultClass(ergebnis) + '">CHF ' + formatCHF(ergebnis) + ' (' + (ergebnis/f.auftragswert*100).toFixed(0) + ' %)</span>') : '–';
-    return '<tr data-ak-open="' + o.id + '">' +
-      '<td data-label="Auftrag" class="ov-orderno">' + escapeHtml(o.orderNumber||"") + (o.completed ? ' <span style="font-weight:400;color:var(--text-muted);font-size:11px;">abgeschlossen</span>' : '') + '</td>' +
-      '<td data-label="Kunde"><span class="ov-customer">' + escapeHtml(orderDisplayNameSafe(o)) + '</span>' + (o.description ? '<div class="ov-desc">' + escapeHtml(o.description) + '</div>' : '') + '</td>' +
-      '<td data-label="Auftragswert">' + (f.auftragswert > 0 ? 'CHF ' + formatCHF(f.auftragswert) : '–') + '</td>' +
-      '<td data-label="Std. Plan">' + akFmtH(f.planH) + '</td>' +
-      '<td data-label="Std. Ist"><span class="' + (f.planH>0 ? akOverClass(f.istH - f.planH) : '') + '">' + akFmtH(f.istH) + '</span></td>' +
-      '<td data-label="Kosten Ist">CHF ' + formatCHF(f.kostenIst) + '</td>' +
-      '<td data-label="Ergebnis">' + ergCell + '</td></tr>';
-  }).join("");
-}
-function renderAuftragskostenDetail(order){
-  var fig = akFigures(order, computeIstProAuftrag());
-  var nk = state.akNk;
-  var ergebnis = fig.auftragswert - fig.kostenIst;
-  var saved = order.nachkalkulation;
-  var kpi = function(label, val, sub, cls){ return '<div class="ak-kpi"><div class="k-label">' + label + '</div><div class="k-val ' + (cls||'') + '">' + val + '</div>' + (sub ? '<div class="k-sub">' + sub + '</div>' : '') + '</div>'; };
-  $("#ak-detail-view").innerHTML =
-    '<button type="button" class="ak-back" data-ak-back>← Zurück zur Auftragsliste</button>' +
-    '<div class="ak-head"><div><h2>Auftrag ' + escapeHtml(order.orderNumber||"") + ' · ' + escapeHtml(orderDisplayNameSafe(order)) + '</h2>' +
-      '<div class="ak-sub">' + escapeHtml(order.description||"") + (order.completed ? ' · abgeschlossen' : '') + '</div></div>' +
-      '<div class="ak-head-actions"><button type="button" class="btn" data-ak-edit>Auftrag bearbeiten</button><button type="button" class="btn" data-ak-print>Drucken / PDF</button></div></div>' +
-    '<div class="ak-kpis">' +
-      kpi('Auftragswert', 'CHF ' + formatCHF(fig.auftragswert), 'Fakturiert CHF ' + formatCHF(fig.fakt)) +
-      kpi('Stunden Ist / Plan', akFmtH(fig.istH) + ' / ' + akFmtH(fig.planH), 'Std.', fig.planH>0 ? akOverClass(fig.istH - fig.planH) : '') +
-      kpi('Kosten Ist', 'CHF ' + formatCHF(fig.kostenIst), 'Arbeit ' + formatCHF(fig.arbeitIst) + ' · Material/Fremd ' + formatCHF(fig.matIst)) +
-      kpi('Ergebnis (ohne Zuschläge)', 'CHF ' + formatCHF(ergebnis), fig.auftragswert>0 ? ((ergebnis/fig.auftragswert*100).toFixed(1) + ' % vom Auftragswert') : '', akResultClass(ergebnis)) +
-    '</div>' +
-    '<div class="ak-card"><h3>Arbeit pro Kostenart</h3><div class="ak-hint">Gestempelte Stunden aus der Zeiterfassung gegen die Plankalkulation des Auftrags. Ist CHF = Std. Ist × Ansatz der Kostenart.</div>' + akArbeitHtml(fig) + '</div>' +
-    '<div class="ak-card"><h3>Wer hat gebucht?</h3>' + akMitarbeiterHtml(fig) + '</div>' +
-    '<div class="ak-card"><h3>Material &amp; Fremdleistungen</h3><div class="ak-hint">Artikel aus dem Lager zum Einkaufspreis plus Kreditorenrechnungen, die auf diesen Auftrag gebucht sind (netto).</div>' + akMaterialHtml(fig) + '</div>' +
-    '<div class="ak-card"><h3>Fakturierung</h3>' + akFakturaHtml(fig) + '</div>' +
-    '<div class="ak-card"><h3>Nachkalkulation</h3><div class="ak-hint">Selbstkosten aus den Ist-Kosten, optional mit Zuschlägen (Gemeinkosten). Das Ergebnis vergleicht Plan und Ist bei gleichem Umsatz.</div>' +
-      '<div class="ak-nk-inputs">' +
-        '<div class="field"><label for="ak-nk-umsatz">Umsatz (CHF)</label><input type="number" id="ak-nk-umsatz" step="0.01" value="' + (nk.umsatz||0) + '"></div>' +
-        '<div class="field"><label for="ak-nk-zm">Zuschlag Material (%)</label><input type="number" id="ak-nk-zm" step="0.1" value="' + (nk.zm||0) + '"></div>' +
-        '<div class="field"><label for="ak-nk-za">Zuschlag Arbeit (%)</label><input type="number" id="ak-nk-za" step="0.1" value="' + (nk.za||0) + '"></div>' +
-        '<div class="field"><label for="ak-nk-gewinn">Ziel-Gewinn (%)</label><input type="number" id="ak-nk-gewinn" step="0.1" value="' + (nk.gewinn||0) + '"></div>' +
-      '</div>' +
-      '<div id="ak-nk-result">' + akNkResultHtml(fig, nk) + '</div>' +
-      '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px;">' +
-        '<label style="display:flex;align-items:center;gap:6px;font-size:13px;"><input type="checkbox" id="ak-nk-definitiv"' + (nk.definitiv?' checked':'') + ' style="width:auto;"> Definitiv (abgeschlossen)</label>' +
-        '<button type="button" class="btn primary" data-ak-save>Nachkalkulation speichern</button></div>' +
-      '<div class="ak-note">' + (saved && saved.datum ? ('Zuletzt gespeichert am ' + escapeHtml(saved.datum) + (saved.von ? ' von ' + escapeHtml(saved.von) : '') + ' · Ergebnis Ist CHF ' + formatCHF(saved.ergebnisIst) + (saved.definitiv ? ' · definitiv' : '')) : 'Noch nicht gespeichert.') + '</div>' +
-    '</div>';
-}
-function akReadNkInputs(){
-  return {
-    umsatz: parseFloat($("#ak-nk-umsatz").value)||0, zm: parseFloat($("#ak-nk-zm").value)||0,
-    za: parseFloat($("#ak-nk-za").value)||0, gewinn: parseFloat($("#ak-nk-gewinn").value)||0,
-    definitiv: $("#ak-nk-definitiv").checked
-  };
-}
-function akPrintHtml(order, fig, nk){
-  var style = '<style>body{font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#111;margin:18px;}h1{font-size:18px;margin:0 0 2px;}h2{font-size:14px;margin:18px 0 6px;}' +
-    '.sub{color:#555;margin-bottom:10px;}table{width:100%;border-collapse:collapse;}th,td{padding:5px 7px;border-bottom:1px solid #ddd;text-align:right;}th:first-child,td:first-child{text-align:left;}' +
-    'tr.ak-total td{font-weight:700;border-top:2px solid #333;}.ak-over{color:#b00020;font-weight:700;}.ak-under{color:#1c7a34;font-weight:700;}</style>';
-  return '<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><title>Nachkalkulation ' + escapeHtml(order.orderNumber||"") + '</title>' + style + '</head><body>' +
-    '<h1>Nachkalkulation Auftrag ' + escapeHtml(order.orderNumber||"") + '</h1><div class="sub">' + escapeHtml(orderDisplayNameSafe(order)) + (order.description ? ' · ' + escapeHtml(order.description) : '') + ' · Stand ' + escapeHtml(toISO(new Date())) + (nk.definitiv ? ' · definitiv' : '') + '</div>' +
-    '<h2>Arbeit pro Kostenart</h2>' + akArbeitHtml(fig, true) +
-    '<h2>Material &amp; Fremdleistungen</h2>' + akMaterialHtml(fig) +
-    '<h2>Fakturierung</h2>' + akFakturaHtml(fig) +
-    '<h2>Nachkalkulation</h2>' + akNkResultHtml(fig, nk) + '</body></html>';
-}
-$("#ak-search").addEventListener("input", renderAuftragskostenList);
-$("#auftragskosten-page").addEventListener("click", async function(e){
-  var f = e.target.closest("[data-ak-filter]");
-  if(f){ state.akFilter = f.dataset.akFilter; renderAuftragskostenPage(); return; }
-  var row = e.target.closest("tr[data-ak-open]");
-  if(row){
-    var o = state.orders.find(function(x){ return x.id === row.dataset.akOpen; });
-    if(o){ state.akOrderId = o.id; state.akNk = akNkDefaults(o); renderAuftragskostenPage(); window.scrollTo(0,0); }
-    return;
-  }
-  if(e.target.closest("[data-ak-back]")){ state.akOrderId = null; renderAuftragskostenPage(); window.scrollTo(0,0); return; }
-  var order = state.akOrderId ? state.orders.find(function(x){ return x.id === state.akOrderId; }) : null;
-  if(!order) return;
-  if(e.target.closest("[data-ak-edit]")){ openModal(order, null); return; }
-  if(e.target.closest("[data-ak-print]")){
-    state.akNk = akReadNkInputs();
-    printHtmlDocument(akPrintHtml(order, akFigures(order, computeIstProAuftrag()), state.akNk));
-    return;
-  }
-  if(e.target.closest("[data-ak-save]")){
-    var nk = akReadNkInputs(); state.akNk = nk;
-    var fig = akFigures(order, computeIstProAuftrag());
-    var c = akNkCompute(fig, nk);
-    try{
-      await updateDoc(doc(db, COLLECTION, order.id), { nachkalkulation: {
-        umsatz: nk.umsatz, zm: nk.zm, za: nk.za, gewinn: nk.gewinn, definitiv: nk.definitiv,
-        stundenIst: fig.istH, arbeitIst: fig.arbeitIst, materialIst: fig.matIst, selbstkostenIst: c.ist.sk,
-        ergebnisIst: c.ist.ergebnis, margeIst: c.ist.marge, datum: toISO(new Date()), von: state.currentName || ""
-      }});
-      toast("Nachkalkulation gespeichert.");
-    }catch(err){ console.error(err); toast("Speichern fehlgeschlagen."); }
-  }
-});
-// Live-Neuberechnung beim Tippen — nur der Ergebnisblock wird aktualisiert, das Formular bleibt stehen.
-$("#ak-detail-view").addEventListener("input", function(e){
-  if(!e.target.closest(".ak-nk-inputs")) return;
-  var order = state.orders.find(function(x){ return x.id === state.akOrderId; });
-  if(!order) return;
-  state.akNk = akReadNkInputs();
-  $("#ak-nk-result").innerHTML = akNkResultHtml(akFigures(order, computeIstProAuftrag()), state.akNk);
-});
-
-/* ---- Lohnimport (ABACUS) ---- */
-// Wandelt eine schweizerisch formatierte Zahl (Tausender-Apostroph, Komma oder Punkt als
-// Dezimaltrennzeichen) in eine JS-Zahl um.
-function parseSwissNumber(str){
-  if(str==null) return NaN;
-  var s = String(str).trim().replace(/['’  ]/g,"").replace(/\s/g,"");
-  if(s.indexOf(",")!==-1 && s.indexOf(".")!==-1){
-    // beide vorhanden: letztes Zeichen entscheidet, welches das Dezimaltrennzeichen ist
-    if(s.lastIndexOf(",") > s.lastIndexOf(".")) s = s.replace(/\./g,"").replace(",", ".");
-    else s = s.replace(/,/g,"");
-  } else if(s.indexOf(",")!==-1){
-    s = s.replace(",", ".");
-  }
-  return Number(s);
-}
-// Parst eine CSV-Lohn-Sammelbuchung (Spalten: Text, Soll, Haben, Betrag, optional Datum).
-// Erkennt automatisch "," oder ";" als Trennzeichen. Gibt {rows, error} zurück.
-function parseLohnCsv(text){
-  var lines = text.split(/\r?\n/).filter(l=>l.trim()!=="");
-  if(lines.length<2) return { rows: [], error: "Datei enthält keine Datenzeilen." };
-  var delim = lines[0].indexOf(";") !== -1 ? ";" : ",";
-  var header = lines[0].split(delim).map(h=>h.trim().toLowerCase());
-  var idx = {
-    text: header.findIndex(h=>h.indexOf("text")!==-1 || h.indexOf("bezeichnung")!==-1),
-    soll: header.findIndex(h=>h.indexOf("soll")!==-1),
-    haben: header.findIndex(h=>h.indexOf("haben")!==-1),
-    betrag: header.findIndex(h=>h.indexOf("betrag")!==-1),
-    datum: header.findIndex(h=>h.indexOf("datum")!==-1)
-  };
-  if(idx.soll===-1 || idx.haben===-1 || idx.betrag===-1){
-    return { rows: [], error: "Spalten 'Soll', 'Haben' und 'Betrag' nicht gefunden — bitte Spaltenüberschriften in der ersten Zeile prüfen." };
-  }
-  var rows = [];
-  for(var i=1;i<lines.length;i++){
-    var cols = lines[i].split(delim).map(c=>c.trim().replace(/^"|"$/g,""));
-    var betrag = parseSwissNumber(cols[idx.betrag]);
-    if(!cols[idx.soll] || !cols[idx.haben] || !isFinite(betrag) || betrag===0) continue;
-    rows.push({
-      text: idx.text!==-1 ? (cols[idx.text]||"Lohnimport") : "Lohnimport",
-      soll: cols[idx.soll], haben: cols[idx.haben], betrag: Math.abs(betrag),
-      datum: idx.datum!==-1 ? cols[idx.datum] : ""
-    });
-  }
-  return { rows: rows, error: null };
-}
-function renderLohnImportPreview(){
-  var el = $("#bh-lohn-preview");
-  var p = state.lohnImportPreview;
-  if(!p){ el.innerHTML = ""; return; }
-  if(p.error){
-    el.innerHTML = '<div style="color:var(--danger);margin-top:6px;">' + escapeHtml(p.error) + '</div>';
-    return;
-  }
-  var sollSum = p.rows.reduce((s,r)=>s+r.betrag,0);
-  var habenSum = sollSum; // identisch, da wir Soll/Betrag je Zeile verwenden
-  var kontoName = function(nr){ var k = state.konten.find(x=>x.nummer===nr); return k ? (nr + " – " + k.bezeichnung) : (nr + " (unbekanntes Konto)"); };
-  var unbekannt = p.rows.filter(r=>!state.konten.find(k=>k.nummer===r.soll) || !state.konten.find(k=>k.nummer===r.haben));
-  el.innerHTML =
-    '<div style="font-size:12px;margin:8px 0;">' + p.rows.length + ' Buchungszeile(n) erkannt, Datei: ' + escapeHtml(p.fileName) + '</div>' +
-    '<div class="table-scroll" style="max-height:260px;"><table class="overview-table"><thead><tr><th>Text</th><th>Soll</th><th>Haben</th><th>Betrag</th></tr></thead><tbody>' +
-    p.rows.map(r=>'<tr><td>' + escapeHtml(r.text) + '</td><td>' + escapeHtml(kontoName(r.soll)) + '</td><td>' + escapeHtml(kontoName(r.haben)) + '</td><td style="text-align:right;">CHF ' + formatCHF(r.betrag) + '</td></tr>').join("") +
-    '</tbody></table></div>' +
-    '<div style="font-size:13px;margin:8px 0;font-weight:600;">Total: CHF ' + formatCHF(sollSum) + '</div>' +
-    (unbekannt.length ? ('<div style="color:var(--danger);font-size:12px;margin-bottom:8px;">' + unbekannt.length + ' Buchung(en) verwenden ein Konto, das noch nicht im Kontenplan existiert — bitte zuerst in den Stammdaten anlegen, sonst lässt sich die Zuordnung nicht nachvollziehen.</div>') : "") +
-    '<div class="modal-actions" style="justify-content:flex-start;">' +
-      '<button type="button" class="btn primary" id="bh-lohn-confirm-btn">Import bestätigen (' + p.rows.length + ' Buchungen)</button>' +
-      '<button type="button" class="btn btn-secondary" id="bh-lohn-cancel-btn">Abbrechen</button>' +
-    '</div>';
-}
-$("#bh-lohn-upload").addEventListener("change", async e=>{
-  var file = e.target.files && e.target.files[0];
-  if(!file) return;
-  try{
-    var text = await file.text();
-    var parsed = parseLohnCsv(text);
-    state.lohnImportPreview = { rows: parsed.rows, error: parsed.error, fileName: file.name };
-    renderLohnImportPreview();
-  }catch(err){
-    console.error(err);
-    state.lohnImportPreview = { rows: [], error: "Datei konnte nicht gelesen werden.", fileName: file.name };
-    renderLohnImportPreview();
-  }
-});
-$("#bh-lohn-preview").addEventListener("click", async e=>{
-  if(e.target.id==="bh-lohn-cancel-btn"){
-    state.lohnImportPreview = null;
-    $("#bh-lohn-upload").value = "";
-    renderLohnImportPreview();
-    return;
-  }
-  if(e.target.id==="bh-lohn-confirm-btn"){
-    var p = state.lohnImportPreview;
-    if(!p || !p.rows.length) return;
-    e.target.disabled = true;
-    try{
-      for(var i=0;i<p.rows.length;i++){
-        var r = p.rows[i];
-        await legeBuchung(r.text, r.soll, r.haben, r.betrag, "Lohnimport " + p.fileName);
-      }
-      var total = p.rows.reduce((s,r)=>s+r.betrag,0);
-      await addDoc(collection(db, LOHNIMPORTE_COLLECTION), {
-        dateiname: p.fileName, anzahl: p.rows.length, total: total,
-        datum: toISO(new Date()), erstelltAm: Date.now(), erstelltVon: state.currentName
-      });
-      state.lohnImportPreview = null;
-      $("#bh-lohn-upload").value = "";
-      renderLohnImportPreview();
-      toast("Lohnimport verbucht: " + p.rows.length + " Buchungen.");
-    }catch(err){
-      console.error(err);
-      toast("Import fehlgeschlagen.");
-      e.target.disabled = false;
-    }
-  }
-});
 
 var staffAddBackdrop = $("#staff-add-modal-backdrop");
 $("#staff-add-btn").addEventListener("click", ()=>{ $("#staff-add-name").value=""; staffAddBackdrop.classList.add("open"); setTimeout(()=>$("#staff-add-name").focus(),30); });
@@ -8024,7 +6225,6 @@ $("#sidebar-nav").addEventListener("click", e=>{
   }
   var b = e.target.closest("button[data-view]");
   if(!b) return;
-  if(b.dataset.buchhaltungTab) state.buchhaltungTab = b.dataset.buchhaltungTab;
   state.view = b.dataset.view;
   document.body.classList.remove("nav-open"); // Handy: Drawer nach Auswahl wieder schliessen
   render();
@@ -8040,11 +6240,6 @@ $("#nav-toggle").addEventListener("click", ()=>{
   }
 });
 $("#nav-backdrop").addEventListener("click", ()=> document.body.classList.remove("nav-open"));
-$("#bh-tabbar").addEventListener("click", e=>{
-  var b = e.target.closest("button[data-bh-tab]"); if(!b) return;
-  state.buchhaltungTab = b.dataset.bhTab;
-  render();
-});
 $("#filter-chips").addEventListener("click", e=>{ var b=e.target.closest("button[data-filter]"); if(!b) return; state.filter=b.dataset.filter; render(); });
 document.addEventListener("keydown", e=>{ if(e.key==="Escape" && backdrop.classList.contains("open")) closeModal(); });
 
@@ -8981,11 +7176,10 @@ function renderUserAdmin(){
         ? `<button class="btn btn-secondary" data-unblock="${p.uid}" style="padding:4px 10px;font-size:10.5px;margin-top:4px;">Freischalten</button>`
         : `<button class="btn btn-secondary" data-remove="${p.uid}" style="padding:4px 10px;font-size:10.5px;margin-top:4px;color:var(--danger);">Entfernen</button>`;
     }
-    const roleLabel = role==='admin' ? 'Admin' : (role==='buchhaltung' ? 'Buchhaltung' : 'Mitarbeiter');
+    const roleLabel = role==='admin' ? 'Admin' : 'Mitarbeiter';
     const roleSelectHtml = isSelf ? '' : `
         <select class="role-select" data-role-select="${p.uid}" style="margin-top:4px;font-size:10.5px;padding:3px 6px;">
           <option value="user" ${role==='user'?'selected':''}>Mitarbeiter</option>
-          <option value="buchhaltung" ${role==='buchhaltung'?'selected':''}>Buchhaltung</option>
           <option value="admin" ${role==='admin'?'selected':''}>Admin</option>
         </select>`;
     return `
@@ -9062,7 +7256,6 @@ function openAddUserSheet(){
     <label>Rolle</label>
     <select id="nu-role">
       <option value="user">Mitarbeiter</option>
-      <option value="buchhaltung">Buchhaltung</option>
       <option value="admin">Admin</option>
     </select>
     <div class="btn-row">
