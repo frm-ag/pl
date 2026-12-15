@@ -185,13 +185,6 @@
   .ferien-day-cell:hover{background:var(--panel-alt);}
   .ferien-day-weekend{background:rgba(0,0,0,.025);}
   .ferien-badge{display:inline-block;border-radius:4px;font-size:10.5px;font-weight:700;padding:2px 5px;color:#fff;}
-  .ferien-badge.ferien{background:var(--accent);}
-  .ferien-badge.krank{background:var(--danger);}
-  .ferien-badge.kompensation{background:#8a5cf6;}
-  .ferien-badge.schule{background:#2563eb;}
-  .ferien-badge.betriebsferien{background:#2a6f6f;}
-  .ferien-badge.feiertag{background:#b8860b;}
-  .ferien-badge.sonstiges{background:var(--text-muted);}
   .zm-add-form{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px;}
   .zm-add-form input#zm-name{flex:1;min-width:200px;font:inherit;font-size:13px;padding:7px 9px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--text);}
   .zm-add-form input.zm-time-input{width:150px;font:inherit;font-size:12.5px;padding:7px 8px;border-radius:6px;border:1px solid var(--border);background:var(--bg);color:var(--text);}
@@ -477,13 +470,6 @@
   .staff-name-line{display:flex;align-items:center;justify-content:space-between;gap:6px;}
   .me-account-select,.vw-model-select{font-size:10px;font-weight:500;padding:3px 4px;border-radius:4px;border:1px solid var(--border);background:var(--panel);color:var(--text-muted);width:100%;cursor:pointer;}
   .absence-banner{font-size:10.5px;font-weight:700;text-align:center;padding:5px 4px;border-radius:5px;margin-bottom:4px;}
-  .absence-ferien{background:#e3ebf3;color:var(--accent);}
-  .absence-krank{background:var(--warn-soft);color:var(--warn);}
-  .absence-kompensation{background:#ede4fd;color:#8a5cf6;}
-  .absence-schule{background:#dbeafe;color:#2563eb;}
-  .absence-betriebsferien{background:#deeeee;color:#2a6f6f;}
-  .absence-feiertag{background:#faf0d8;color:#b8860b;}
-  .absence-sonstiges{background:var(--panel-alt);color:var(--text-muted);border:1px solid var(--border);}
   .staff-row-name:active{cursor:grabbing;}
   .staff-row-name.drag-over-row{outline:2px solid var(--accent);outline-offset:-2px;}
   .staff-row-name .staff-name-group{display:flex;align-items:center;gap:6px;min-width:0;}
@@ -1487,6 +1473,15 @@
       <input type="color" id="art-color" value="#3a8f6e" style="width:42px;height:34px;padding:2px;border:1px solid var(--border);border-radius:6px;background:var(--panel);">
       <button type="submit" class="btn primary">+ Art</button>
     </form>
+    <h2 class="zeit-h2" style="margin-top:0;">Abwesenheits-Arten</h2>
+    <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:8px;">Arten für Abwesenheiten und Terminserien (z. B. Militär, üK). Farbe und Kürzel lassen sich bei allen ändern, eigene Arten auch umbenennen oder löschen. Das Kürzel erscheint im Ferienplaner. Eigene Arten belasten weder Ferien- noch Überstundensaldo.</div>
+    <div id="abw-list" style="max-width:520px;margin-bottom:10px;"></div>
+    <form id="abw-add-form" style="display:flex;gap:8px;align-items:center;max-width:520px;margin-bottom:28px;">
+      <input type="color" id="abw-color" value="#3a8f6e" title="Farbe" style="width:42px;height:34px;padding:2px;border:1px solid var(--border);border-radius:6px;background:var(--panel);">
+      <input type="text" id="abw-kuerzel" placeholder="Kürzel" maxlength="3" title="Kürzel im Ferienplaner (max. 3 Zeichen)" style="width:72px;">
+      <input type="text" id="abw-name" placeholder="Neue Art, z. B. üK" maxlength="40" required style="flex:1;min-width:0;">
+      <button type="submit" class="btn primary">+ Art</button>
+    </form>
     <h2 class="zeit-h2" style="margin-top:0;">Abteilungen</h2>
     <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:8px;">Abteilungen für Aufträge (z. B. Stahl, Aluminium). Name und Farbe lassen sich ändern, eigene Abteilungen hinzufügen oder löschen. Bereits erfasste Aufträge behalten ihre Abteilung.</div>
     <div id="abt-list" style="max-width:520px;margin-bottom:10px;"></div>
@@ -1645,11 +1640,6 @@
         <option value="" disabled selected>Mitarbeiter wählen</option>
       </select>
       <select id="ts-type" style="flex:1 1 140px;">
-        <option value="schule">Schule</option>
-        <option value="ferien">Ferien</option>
-        <option value="krank">Krank</option>
-        <option value="kompensation">Kompensation</option>
-        <option value="sonstiges">Sonstiges</option>
       </select>
       <select id="ts-weekday" style="flex:0 1 110px;">
         <option value="1">Montag</option>
@@ -1960,11 +1950,6 @@
       <div class="field">
         <label for="absence-type">Art</label>
         <select id="absence-type">
-          <option value="ferien">Ferien</option>
-          <option value="krank">Krank</option>
-          <option value="kompensation">Kompensation (Überstunden)</option>
-          <option value="schule">Schule</option>
-          <option value="sonstiges">Sonstiges</option>
         </select>
       </div>
       <div class="field">
@@ -2173,6 +2158,20 @@ const DEFAULT_ABTEILUNGEN = [
   { key:"aluminium", name:"Aluminium", color:"#5b6b75" },
   { key:"reparaturen", name:"Reparaturen", color:"#8e6b1f" }
 ];
+// Abwesenheits-Arten: Grundliste im Code; Änderungen und eigene Arten liegen in der Collection
+// (Dokument-ID = key) und überschreiben sie. fest = nicht umbenenn-/löschbar (teils mit Saldo-Logik),
+// system = entsteht automatisch und ist nicht von Hand wählbar.
+const ABWESENHEITSARTEN_COLLECTION = "abwesenheitsarten";
+const DEFAULT_ABWESENHEITSARTEN = [
+  { key:"ferien", name:"Ferien", kuerzel:"F", color:"#2f6690", fest:true },
+  { key:"krank", name:"Krank", kuerzel:"K", color:"#c0392b", fest:true },
+  { key:"kompensation", name:"Kompensation", kuerzel:"KO", color:"#8a5cf6", fest:true },
+  { key:"schule", name:"Schule", kuerzel:"S", color:"#2563eb", fest:true },
+  { key:"militaer", name:"Militär", kuerzel:"M", color:"#5b7a2e" },
+  { key:"betriebsferien", name:"Betriebsferien", kuerzel:"BF", color:"#2a6f6f", fest:true, system:true },
+  { key:"feiertag", name:"Feiertag", kuerzel:"FT", color:"#b8860b", fest:true, system:true },
+  { key:"sonstiges", name:"Sonstiges", kuerzel:"A", color:"#69737d", fest:true }
+];
 // Standard-Arten (werden beim ersten Öffnen als bearbeitbare Liste angelegt)
 const DEFAULT_ARTEN = [
   { key:"werkstatt", name:"Werkstatt", color:"#2f6690" },
@@ -2234,6 +2233,7 @@ let unsubKostenstellen = null;
 let unsubEinsatzarten = null;
 let artenSeeded = false;
 let unsubAbteilungen = null;
+let unsubAbwesenheitsarten = null;
 let abtSeeded = false;
 let unsubArtikelStamm = null;
 onAuthStateChanged(auth, async user => {
@@ -2262,6 +2262,7 @@ onAuthStateChanged(auth, async user => {
     if(unsubKostenartenStamm) unsubKostenartenStamm();
     if(unsubKostenstellen) unsubKostenstellen();
     if(unsubEinsatzarten){ unsubEinsatzarten(); unsubEinsatzarten = null; } if(unsubAbteilungen){ unsubAbteilungen(); unsubAbteilungen = null; }
+    if(unsubAbwesenheitsarten){ unsubAbwesenheitsarten(); unsubAbwesenheitsarten = null; }
     artenSeeded = false; abtSeeded = false;
     if(unsubArtikelStamm) unsubArtikelStamm();
     subscribeOrders();
@@ -2278,6 +2279,7 @@ onAuthStateChanged(auth, async user => {
     subscribeKostenstellen();
     subscribeEinsatzarten();
     subscribeAbteilungen();
+    subscribeAbwesenheitsarten();
     if(ARTIKEL_AKTIV) subscribeArtikelStamm();
     if(state.isAdmin){ if(STEMPEL_AKTIV || FERIENSALDO_AKTIV) subscribeAllTime(); subscribeProfiles(); }
     else{ if(unsubAllTime){ unsubAllTime(); unsubAllTime=null; } if(unsubProfiles2){ unsubProfiles2(); unsubProfiles2=null; } }
@@ -2297,6 +2299,7 @@ onAuthStateChanged(auth, async user => {
     if(unsubKostenartenStamm) unsubKostenartenStamm();
     if(unsubKostenstellen) unsubKostenstellen();
     if(unsubEinsatzarten){ unsubEinsatzarten(); unsubEinsatzarten = null; } if(unsubAbteilungen){ unsubAbteilungen(); unsubAbteilungen = null; }
+    if(unsubAbwesenheitsarten){ unsubAbwesenheitsarten(); unsubAbwesenheitsarten = null; }
     artenSeeded = false; abtSeeded = false;
     if(unsubArtikelStamm) unsubArtikelStamm();
     $('#login-screen').style.display = 'flex';
@@ -2418,6 +2421,53 @@ function subscribeAbteilungen(){
     }
     render();
   }, err => { console.error(err); });
+}
+
+/* Abwesenheits-Arten (Ferien, Krank, Militär, … — in den Einstellungen verwaltbar) */
+function abwesenheitsartenList(){
+  var gespeichert = {};
+  state.abwesenheitsarten.forEach(a=>{ gespeichert[a.key] = a; });
+  var liste = DEFAULT_ABWESENHEITSARTEN.map(d=>{
+    var g = gespeichert[d.key] || {};
+    return { key:d.key, name:(!d.fest && g.name) || d.name, kuerzel:g.kuerzel || d.kuerzel, color:gueltigeFarbe(g.color, d.color), fest:!!d.fest, system:!!d.system, standard:true, geloescht:!d.fest && !!g.geloescht };
+  });
+  var eigene = state.abwesenheitsarten.filter(a=>a.name && !DEFAULT_ABWESENHEITSARTEN.some(d=>d.key===a.key))
+    .map(a=>({ key:a.key, name:a.name, kuerzel:a.kuerzel || abwKuerzelAus(a.name), color:gueltigeFarbe(a.color, "#69737d") }));
+  var sonstiges = liste.pop(); // "Sonstiges" immer zuletzt
+  return liste.filter(a=>!a.geloescht).concat(eigene, [sonstiges]);
+}
+function gueltigeFarbe(hex, ersatz){ return /^#[0-9a-f]{6}$/i.test(hex||"") ? hex : ersatz; }
+function abwKuerzelAus(name){ return String(name||"").trim().slice(0,2).toUpperCase(); }
+// Unbekannte (gelöschte) Arten werden wie "Sonstiges" angezeigt.
+function abwArt(key){ var l = abwesenheitsartenList(); return l.find(a=>a.key===key) || l[l.length-1]; }
+function abwArtOptions(){
+  return abwesenheitsartenList().filter(a=>!a.system).map(a=>'<option value="' + escapeHtml(a.key) + '">' + escapeHtml(a.name) + (a.key==="kompensation" ? " (Überstunden)" : "") + '</option>').join("");
+}
+function farbHelligkeit(hex){
+  var n = parseInt(hex.slice(1),16);
+  var k = [n>>16&255, n>>8&255, n&255].map(v=>{ v/=255; return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); });
+  return 0.2126*k[0] + 0.7152*k[1] + 0.0722*k[2];
+}
+// Ferienplaner-Kästchen: volle Farbe, Schrift je nach Helligkeit weiss oder dunkel
+function abwBadgeStyle(key){
+  var c = abwArt(key).color;
+  return ' style="background:' + c + ';color:' + (farbHelligkeit(c) > 0.36 ? "#1c2733" : "#fff") + ';"';
+}
+// Personalplanung: heller Hintergrund, Schrift in derselben Farbe (helle Farben abgedunkelt, damit lesbar)
+function abwBannerStyle(key){
+  var c = abwArt(key).color, t = c;
+  for(var i=0; i<12 && farbHelligkeit(t) > 0.13; i++){
+    var n = parseInt(t.slice(1),16);
+    t = "#" + [n>>16&255, n>>8&255, n&255].map(v=>Math.round(v*0.86).toString(16).padStart(2,"0")).join("");
+  }
+  return ' style="background:' + hexToRgba(c,.16) + ';color:' + t + ';"';
+}
+function subscribeAbwesenheitsarten(){
+  unsubAbwesenheitsarten = onSnapshot(collection(db, ABWESENHEITSARTEN_COLLECTION), snap => {
+    state.abwesenheitsarten = snap.docs.map(d => Object.assign({}, d.data(), { key: d.id }))
+      .sort((a,b)=> (a.createdAt||0)-(b.createdAt||0));
+    render();
+  }, err => { console.error("Abwesenheits-Arten nicht lesbar (Firestore-Regel für 'abwesenheitsarten' gesetzt?)", err); });
 }
 
 function subscribeKostenstellen(){
@@ -2556,7 +2606,7 @@ function subscribeTerminserien(){
 
 /* ---------- App state & helpers ---------- */
 
-var state = { orders: [], staff: [], assignments: [], myTime: [], allTime: [], profiles: [], absences: [], zeitmodelle: [], betriebsferien: [], feiertage: [], terminserien: [], kunden: [], kostenartenStamm: [], kostenstellen: [], artikelStamm: [], isAdmin: false, currentUid: null, currentName: "", view: "staff", filter: "alle", refDate: toISO(new Date()), staffRefDate: toISO(new Date()), ferienRefDate: toISO(new Date()), monatsrapportDate: toISO(new Date()), editingId: null, modalKostenarten: [], modalArtikel: [], modalAssignArtikel: [], modalTodos: [], modalLieferungen: [], einsatzarten: [], abteilungen: [], tableSort: { field: "orderNumber", dir: "asc" }, tableSearch: "", assignEmployeeId: null, assignDate: null, editingAssignId: null, editingKundeId: null, zeitLastOrderText: "", zeitLastOrderId: "", staffMobileDay: null
+var state = { orders: [], staff: [], assignments: [], myTime: [], allTime: [], profiles: [], absences: [], zeitmodelle: [], betriebsferien: [], feiertage: [], terminserien: [], kunden: [], kostenartenStamm: [], kostenstellen: [], artikelStamm: [], isAdmin: false, currentUid: null, currentName: "", view: "staff", filter: "alle", refDate: toISO(new Date()), staffRefDate: toISO(new Date()), ferienRefDate: toISO(new Date()), monatsrapportDate: toISO(new Date()), editingId: null, modalKostenarten: [], modalArtikel: [], modalAssignArtikel: [], modalTodos: [], modalLieferungen: [], einsatzarten: [], abteilungen: [], abwesenheitsarten: [], tableSort: { field: "orderNumber", dir: "asc" }, tableSearch: "", assignEmployeeId: null, assignDate: null, editingAssignId: null, editingKundeId: null, zeitLastOrderText: "", zeitLastOrderId: "", staffMobileDay: null
 };
 
 function toISO(d){ var y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,"0"), day=String(d.getDate()).padStart(2,"0"); return y+"-"+m+"-"+day; }
@@ -2881,7 +2931,7 @@ function render(){
   if(isZeit){ renderZeitPage(); return; }
   if(isFerien){ renderFerienPage(); return; }
   if(isSaldo){ renderFerienSaldoPanel(); return; }
-  if(isEinstellungen){ renderZeitmodellePanel(); renderBetriebsferienPanel(); renderFeiertagePanel(); renderKostenartenStammPanel(); renderKostenstellenPanel(); renderArtenPanel(); renderAbteilungenPanel(); return; }
+  if(isEinstellungen){ renderZeitmodellePanel(); renderBetriebsferienPanel(); renderFeiertagePanel(); renderKostenartenStammPanel(); renderKostenstellenPanel(); renderArtenPanel(); renderAbwesenheitsartenPanel(); renderAbteilungenPanel(); return; }
   if(isVerwaltung){ renderVerwaltungZeitmodellPanel(); renderTerminserienPanel(); renderMitarbeiterEditPanel(); return; }
 }
 function renderHeader(){
@@ -3010,7 +3060,7 @@ function absenceForDay(employeeId, iso){
   if(ft) return { id: "ft_"+ft.id, employeeId: employeeId, type: "feiertag", startDate: ft.date, endDate: ft.date, hours: null, partial: false, isFeiertag: true, name: ft.name };
   return null;
 }
-function absenceLabel(type){ return type==="ferien" ? "Ferien" : type==="krank" ? "Krank" : type==="kompensation" ? "Kompensation" : type==="schule" ? "Schule" : type==="betriebsferien" ? "Betriebsferien" : type==="feiertag" ? "Feiertag" : "Abwesend"; }
+function absenceLabel(type){ return abwArt(type).name; }
 function absenceFullLabel(absence){
   var base = absenceLabel(absence.type);
   return (absence.partial && absence.hours) ? (base + " (" + absence.hours + "h)") : base;
@@ -3431,7 +3481,7 @@ function renderZeitOverview(){
   });
   tbody.innerHTML = rows.map(r=>
     '<tr class="zeit-row' + (r.linked?"":" zeit-row-unlinked") + '" data-uid="' + r.uid + '" data-name="' + escapeHtml(r.name) + '"><td data-label="Mitarbeiter">' + escapeHtml(r.name) + '</td>' +
-    '<td data-label="Status"><span class="zeit-status-pill ' + r.statusClass + '">' + r.status + '</span></td>' +
+    '<td data-label="Status"><span class="zeit-status-pill ' + r.statusClass + '">' + escapeHtml(r.status) + '</span></td>' +
     '<td data-label="Kommen">' + (r.kommen?fmtTime(r.kommen):"–") + (r.orderNumbers.length?('<br><span style="font-size:9.5px;color:var(--accent);">Auftr. ' + r.orderNumbers.map(escapeHtml).join(", ") + '</span>'):"") + '</td>' +
     '<td data-label="Gehen">' + (r.gehen?fmtTime(r.gehen):"–") + '</td>' +
     '<td data-label="Haben">' + fmtDuration(r.totalMs) + '</td>' +
@@ -3774,12 +3824,13 @@ $("#absence-mode-toggle").addEventListener("click", e=>{
 var editingAbsenceId = null;
 function openAbsenceModal(prefillEmployeeId, prefillIso, editAbsence){
   $("#absence-staff").innerHTML = state.staff.map(s=>'<option value="'+s.id+'">'+escapeHtml(s.name)+'</option>').join("");
+  $("#absence-type").innerHTML = abwArtOptions();
   if(editAbsence){
     editingAbsenceId = editAbsence.id;
     $("#absence-modal-title").textContent = "Abwesenheit bearbeiten";
     $("#absence-delete-btn").style.display = "block";
     $("#absence-staff").value = editAbsence.employeeId;
-    $("#absence-type").value = editAbsence.type;
+    $("#absence-type").value = abwArt(editAbsence.type).key;
     setAbsenceMode(editAbsence.partial ? "stunden" : "tage");
     $("#absence-hours").value = editAbsence.partial ? editAbsence.hours : "";
     $("#absence-start").value = editAbsence.startDate; $("#absence-start-display").value = isoToDisplay(editAbsence.startDate);
@@ -3912,10 +3963,10 @@ function renderFerienGrid(){
       var cellClass = "ferien-day-cell" + (isWeekday(iso)?"":" ferien-day-weekend");
       var content = "";
       if(absence){
-        var letter = absence.type==="ferien" ? "F" : absence.type==="krank" ? "K" : absence.type==="kompensation" ? "KO" : absence.type==="schule" ? "S" : absence.type==="betriebsferien" ? "BF" : absence.type==="feiertag" ? "FT" : "A";
+        var letter = escapeHtml(abwArt(absence.type).kuerzel);
         var canDelete = state.isAdmin && !absence.isBetriebsferien && !absence.isFeiertag && !absence.isTerminserie;
-        var titleText = (absence.isBetriebsferien || absence.isFeiertag || absence.isTerminserie) ? (absenceFullLabel(absence) + (absence.name?(" — " + escapeHtml(absence.name)):"") + " (in Einstellungen verwalten)") : (absenceFullLabel(absence) + (canDelete?' — Klicken zum Bearbeiten':''));
-        content = '<span class="ferien-badge ' + absence.type + '" data-absence-id="' + absence.id + '" data-deletable="' + (canDelete?'1':'0') + '" title="' + titleText + '">' + letter + (absence.partial?("·"+absence.hours+"h"):"") + '</span>';
+        var titleText = (absence.isBetriebsferien || absence.isFeiertag || absence.isTerminserie) ? (escapeHtml(absenceFullLabel(absence)) + (absence.name?(" — " + escapeHtml(absence.name)):"") + " (in Einstellungen verwalten)") : (escapeHtml(absenceFullLabel(absence)) + (canDelete?' — Klicken zum Bearbeiten':''));
+        content = '<span class="ferien-badge"' + abwBadgeStyle(absence.type) + ' data-absence-id="' + absence.id + '" data-deletable="' + (canDelete?'1':'0') + '" title="' + titleText + '">' + letter + (absence.partial?("·"+absence.hours+"h"):"") + '</span>';
       }
       row += '<td class="' + cellClass + '" data-employee-id="' + emp.id + '" data-date="' + iso + '">' + content + '</td>';
     });
@@ -4259,6 +4310,62 @@ $("#art-add-form").addEventListener("submit", async e=>{
   }catch(err){ console.error(err); toast("Hinzufügen fehlgeschlagen (Firestore-Regel für 'einsatzarten' gesetzt?)"); }
 });
 
+/* ---- Abwesenheits-Arten verwalten ---- */
+function renderAbwesenheitsartenPanel(){
+  var box = $("#abw-list"); if(!box) return;
+  if(box.contains(document.activeElement) && document.activeElement.tagName === "INPUT") return;
+  box.innerHTML = abwesenheitsartenList().map(a=>
+    '<div class="abw-row" data-abw-key="' + escapeHtml(a.key) + '" style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">' +
+    '<input type="color" class="abw-color" title="Farbe" value="' + a.color + '" style="width:42px;height:34px;padding:2px;border:1px solid var(--border);border-radius:6px;background:var(--panel);">' +
+    '<input type="text" class="abw-kuerzel" title="Kürzel im Ferienplaner (max. 3 Zeichen)" maxlength="3" value="' + escapeHtml(a.kuerzel) + '" style="width:72px;">' +
+    '<input type="text" class="abw-name" maxlength="40" value="' + escapeHtml(a.name) + '" style="flex:1;min-width:0;' + (a.fest ? 'opacity:.65;" disabled title="Feste Art – Name nicht änderbar' : '') + '">' +
+    (a.fest ? '<span style="width:34px;flex:none;"></span>' : '<button type="button" class="abw-delete" title="Art löschen" style="border:1px solid var(--border);background:var(--panel);border-radius:6px;width:34px;height:34px;flex:none;cursor:pointer;">✕</button>') + '</div>'
+  ).join("");
+}
+function abwArtSpeichern(key, werte){
+  return setDoc(doc(db, ABWESENHEITSARTEN_COLLECTION, key), Object.assign({ key: key }, werte), { merge: true });
+}
+$("#abw-list").addEventListener("change", async e=>{
+  var row = e.target.closest(".abw-row"); if(!row) return;
+  var a = abwesenheitsartenList().find(x=>x.key===row.dataset.abwKey); if(!a) return;
+  var wert = e.target.value.trim();
+  try{
+    if(e.target.classList.contains("abw-color")) await abwArtSpeichern(a.key, { color: wert });
+    if(e.target.classList.contains("abw-kuerzel")){
+      if(!wert){ toast("Kürzel darf nicht leer sein."); e.target.value = a.kuerzel; return; }
+      e.target.value = wert.toUpperCase();
+      await abwArtSpeichern(a.key, { kuerzel: wert.toUpperCase() });
+    }
+    if(e.target.classList.contains("abw-name") && !a.fest){
+      if(!wert){ toast("Name darf nicht leer sein."); e.target.value = a.name; return; }
+      await abwArtSpeichern(a.key, { name: wert });
+    }
+  }catch(err){ console.error(err); toast("Speichern fehlgeschlagen (Firestore-Regel für 'abwesenheitsarten' gesetzt?)"); }
+});
+$("#abw-list").addEventListener("click", async e=>{
+  var btn = e.target.closest(".abw-delete"); if(!btn) return;
+  var a = abwesenheitsartenList().find(x=>x.key===btn.closest(".abw-row").dataset.abwKey); if(!a || a.fest) return;
+  var used = state.absences.filter(x=>x.type===a.key).length + state.terminserien.filter(x=>x.type===a.key).length;
+  if(!(await showConfirm('Art "' + a.name + '" löschen?' + (used ? ' Bestehende Einträge (' + used + ') bleiben erhalten und werden als "Sonstiges" angezeigt.' : '')))) return;
+  try{
+    if(a.standard) await abwArtSpeichern(a.key, { geloescht: true });
+    else await deleteDoc(doc(db, ABWESENHEITSARTEN_COLLECTION, a.key));
+  }catch(err){ console.error(err); toast("Löschen fehlgeschlagen (Firestore-Regel für 'abwesenheitsarten' gesetzt?)"); }
+});
+$("#abw-add-form").addEventListener("submit", async e=>{
+  e.preventDefault();
+  var name = $("#abw-name").value.trim(); if(!name) return;
+  var liste = abwesenheitsartenList();
+  if(liste.some(a=>a.name.toLowerCase()===name.toLowerCase())){ toast('"' + name + '" gibt es bereits.'); return; }
+  var key = name.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"") || ("abw-" + Date.now());
+  if(liste.some(a=>a.key===key)) key = key + "-" + Date.now().toString(36);
+  try{
+    await abwArtSpeichern(key, { name: name, kuerzel: ($("#abw-kuerzel").value.trim() || abwKuerzelAus(name)).toUpperCase(), color: $("#abw-color").value, geloescht: false, createdAt: Date.now() });
+    $("#abw-name").value = ""; $("#abw-kuerzel").value = "";
+    toast("Art hinzugefügt.");
+  }catch(err){ console.error(err); toast("Hinzufügen fehlgeschlagen (Firestore-Regel für 'abwesenheitsarten' gesetzt?)"); }
+});
+
 /* ---- Abteilungen verwalten ---- */
 function renderAbteilungenPanel(){
   var box = $("#abt-list"); if(!box) return;
@@ -4420,6 +4527,10 @@ $("#kostenarten-stamm-backfill-btn").addEventListener("click", async ()=>{
 function renderTerminserienPanel(){
   var tbody = $("#terminserien-tbody");
   if(!tbody) return;
+  var typeSel = $("#ts-type"), keepType = typeSel.value || "schule";
+  typeSel.innerHTML = abwArtOptions();
+  typeSel.value = keepType;
+  if(!typeSel.value) typeSel.value = "schule";
   var staffSel = $("#ts-staff");
   if(staffSel){
     var keepSel = staffSel.value;
@@ -4931,7 +5042,7 @@ function buildTimesheetSectionHtml(emp, mode){
       '<td>' + (gehen?fmtTime(gehen):"–") + '</td>' +
       '<td>' + fmtDuration(totalMs) + '</td>' +
       '<td>' + (soll!=null?soll.toFixed(1)+"h":"–") + '</td>' +
-      '<td>' + (absence?absenceFullLabel(absence):"") + '</td>' +
+      '<td>' + (absence?escapeHtml(absenceFullLabel(absence)):"") + '</td>' +
       '<td>' + escapeHtml(orderNumbers.join(", ")) + '</td>' +
       '</tr>';
   }).join("");
@@ -5000,7 +5111,7 @@ function renderStaffGrid(){
     var absence = absenceForDay(emp.id, iso);
     var assigns = state.assignments.filter(a=>a.employeeId===emp.id && a.date===iso);
     if(absence){
-      out += '<div class="absence-banner absence-' + absence.type + '" data-absence-id="' + absence.id + '"' + (absence.isTerminserie ? ' data-ts-id="' + absence.seriesId + '" data-ts-date="' + absence.date + '" title="Klicken: diesen Tag aus der Terminserie entfernen"' : '') + '>' + absenceFullLabel(absence) + '</div>';
+      out += '<div class="absence-banner"' + abwBannerStyle(absence.type) + ' data-absence-id="' + absence.id + '"' + (absence.isTerminserie ? ' data-ts-id="' + absence.seriesId + '" data-ts-date="' + absence.date + '" title="Klicken: diesen Tag aus der Terminserie entfernen"' : '') + '>' + escapeHtml(absenceFullLabel(absence)) + '</div>';
     }
     assigns.forEach(a=>{
       var o = state.orders.find(x=>x.id===a.orderId);
