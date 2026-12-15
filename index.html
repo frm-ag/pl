@@ -2606,7 +2606,7 @@ function subscribeTerminserien(){
 
 /* ---------- App state & helpers ---------- */
 
-var state = { orders: [], staff: [], assignments: [], myTime: [], allTime: [], profiles: [], absences: [], zeitmodelle: [], betriebsferien: [], feiertage: [], terminserien: [], kunden: [], kostenartenStamm: [], kostenstellen: [], artikelStamm: [], isAdmin: false, currentUid: null, currentName: "", view: "staff", filter: "alle", refDate: toISO(new Date()), staffRefDate: toISO(new Date()), ferienRefDate: toISO(new Date()), monatsrapportDate: toISO(new Date()), editingId: null, modalKostenarten: [], modalArtikel: [], modalAssignArtikel: [], modalTodos: [], modalLieferungen: [], einsatzarten: [], abteilungen: [], abwesenheitsarten: [], tableSort: { field: "orderNumber", dir: "asc" }, tableSearch: "", assignEmployeeId: null, assignDate: null, editingAssignId: null, editingKundeId: null, zeitLastOrderText: "", zeitLastOrderId: "", staffMobileDay: null
+var state = { orders: [], staff: [], assignments: [], myTime: [], allTime: [], profiles: [], absences: [], zeitmodelle: [], betriebsferien: [], feiertage: [], terminserien: [], kunden: [], kostenartenStamm: [], kostenstellen: [], artikelStamm: [], isAdmin: false, currentUid: null, currentName: "", view: "staff", filter: "alle", refDate: toISO(new Date()), staffRefDate: toISO(new Date()), ferienRefDate: toISO(new Date()), monatsrapportDate: toISO(new Date()), editingId: null, modalKostenarten: [], modalArtikel: [], modalAssignArtikel: [], modalTodos: [], modalLieferungen: [], einsatzarten: [], abteilungen: [], abwesenheitsarten: [], tableSort: { field: "orderNumber", dir: "desc" }, tableSearch: "", assignEmployeeId: null, assignDate: null, editingAssignId: null, editingKundeId: null, zeitLastOrderText: "", zeitLastOrderId: "", staffMobileDay: null
 };
 
 function toISO(d){ var y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,"0"), day=String(d.getDate()).padStart(2,"0"); return y+"-"+m+"-"+day; }
@@ -2993,6 +2993,13 @@ function renderTable(){
   var f = state.tableSort.field, dir = state.tableSort.dir === "asc" ? 1 : -1;
   rows.sort((a,b)=>{
     var av = (a[f]||"").toString(), bv = (b[f]||"").toString();
+    if(f === "orderNumber"){
+      // Interne (dauerhaft offene) Aufträge und Nummern ohne führende Ziffer stehen immer am Schluss,
+      // damit bei "neuste zuoberst" wirklich die neusten Kundenaufträge oben sind.
+      var ae = (a.intern || !/^\s*\d/.test(av)) ? 1 : 0, be = (b.intern || !/^\s*\d/.test(bv)) ? 1 : 0;
+      if(ae !== be) return ae - be;
+      return av.localeCompare(bv, "de", { numeric: true }) * dir;
+    }
     if(av === bv) return 0;
     if(av === "") return 1;
     if(bv === "") return -1;
@@ -3026,7 +3033,7 @@ $("#overview-table thead").addEventListener("click", e=>{
   var th = e.target.closest("th[data-sort]"); if(!th) return;
   var field = th.dataset.sort;
   if(state.tableSort.field === field) state.tableSort.dir = state.tableSort.dir === "asc" ? "desc" : "asc";
-  else state.tableSort = { field: field, dir: "asc" };
+  else state.tableSort = { field: field, dir: field === "orderNumber" ? "desc" : "asc" }; // Aufträge: neuste zuerst
   renderTable();
 });
 $("#overview-tbody").addEventListener("click", e=>{
