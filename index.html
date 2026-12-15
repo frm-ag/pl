@@ -4494,11 +4494,12 @@ function terminserieForDay(employeeId, iso){
     var diffDays = Math.round((d - firstOcc) / 86400000);
     if(diffDays < 0) return false;
     var intervalDays = (ts.intervalWeeks || 1) * 7;
+    if((ts.ausnahmen || []).indexOf(iso) !== -1) return false; // einzelner Tag entfernt (z.B. Schulferien)
     return (diffDays % intervalDays) === 0;
   });
   if(!match) return null;
   var hasHours = typeof match.hours === "number" && match.hours > 0;
-  return { id: "ts_"+match.id+"_"+iso, employeeId: employeeId, type: match.type, startDate: iso, endDate: iso, hours: hasHours ? match.hours : null, partial: hasHours, isTerminserie: true, name: absenceLabel(match.type) + " (Serie)" };
+  return { id: "ts_"+match.id+"_"+iso, employeeId: employeeId, type: match.type, startDate: iso, endDate: iso, hours: hasHours ? match.hours : null, partial: hasHours, isTerminserie: true, seriesId: match.id, date: iso, name: absenceLabel(match.type) + " (Serie)" };
 }
 
 /* ---- Feriensaldo/Überstunden-Saldo auch in den Einstellungen setzbar (eigene IDs, damit sie
@@ -4999,7 +5000,7 @@ function renderStaffGrid(){
     var absence = absenceForDay(emp.id, iso);
     var assigns = state.assignments.filter(a=>a.employeeId===emp.id && a.date===iso);
     if(absence){
-      out += '<div class="absence-banner absence-' + absence.type + '" data-absence-id="' + absence.id + '">' + absenceFullLabel(absence) + '</div>';
+      out += '<div class="absence-banner absence-' + absence.type + '" data-absence-id="' + absence.id + '"' + (absence.isTerminserie ? ' data-ts-id="' + absence.seriesId + '" data-ts-date="' + absence.date + '" title="Klicken: diesen Tag aus der Terminserie entfernen"' : '') + '>' + absenceFullLabel(absence) + '</div>';
     }
     assigns.forEach(a=>{
       var o = state.orders.find(x=>x.id===a.orderId);
@@ -5242,6 +5243,18 @@ $("#staff-grid").addEventListener("click", async e=>{
   }
   var absBanner = e.target.closest(".absence-banner");
   if(absBanner){
+    if(absBanner.dataset.tsId){
+      var tsDoc = state.terminserien.find(t=>t.id===absBanner.dataset.tsId);
+      var tsDate = absBanner.dataset.tsDate;
+      if(tsDoc && await showConfirm("Nur den " + isoToDisplay(tsDate) + " aus der Terminserie entfernen (z.B. Schulferien)? Die übrigen Termine bleiben bestehen.")){
+        try{
+          var ausn = (tsDoc.ausnahmen || []).concat([tsDate]);
+          await updateDoc(doc(db, TERMINSERIEN_COLLECTION, tsDoc.id), { ausnahmen: ausn });
+          toast("Tag entfernt.");
+        }catch(err){ console.error(err); toast("Entfernen fehlgeschlagen."); }
+      }
+      return;
+    }
     await deleteAbsence(absBanner.dataset.absenceId);
     return;
   }
